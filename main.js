@@ -626,17 +626,17 @@ function initTranhSim(){
 /* ============ 9. STEP GALLERY (ảnh các bước làm đàn) ============ */
 const STEP_IMAGES = [
   // Bước 1: 4 ảnh
-  { step:1, images:['images/buoc1-1.jpg','images/buoc1-2.jpg','images/buoc1-3.jpg','images/buoc1-4.jpg'] },
+  { step:1, images:['buoc1-1.jpg','buoc1-2.jpg','buoc1-3.jpg','buoc1-4.jpg'] },
   // Bước 2: 3 ảnh
-  { step:2, images:['images/buoc2-1.jpg','images/buoc2-2.jpg','images/buoc2-3.jpg'] },
+  { step:2, images:['buoc2-1.jpg','buoc2-2.jpg','buoc2-3.jpg'] },
   // Bước 3: 2 ảnh
-  { step:3, images:['images/buoc3-1.jpg','images/buoc3-2.jpg'] },
+  { step:3, images:['buoc3-1.jpg','buoc3-2.jpg'] },
   // Bước 4: 2 ảnh
-  { step:4, images:['images/buoc4-1.jpg','images/buoc4-2.jpg'] },
+  { step:4, images:['buoc4-1.jpg','buoc4-2.jpg'] },
   // Bước 5: 2 ảnh
-  { step:5, images:['images/buoc5-1.jpg','images/buoc5-2.jpg'] },
+  { step:5, images:['buoc5-1.jpg','buoc5-2.jpg'] },
   // Bước 6: không có ảnh
-  { step:6, images:['images/buoc5-1.png'] },
+  { step:6, images:['buoc5-1.png'] },
 ];
 
 let sgCurrentStep = 0;
