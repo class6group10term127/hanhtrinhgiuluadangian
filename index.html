@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bức tranh chuyển động — Giữ lửa nghệ thuật dân gian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,600&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NHẠC NỀN -->
+<audio id="bgMusic" preload="none">
+  <!-- [GẮN FILE NHẠC] Đặt file non.mp3 và nuoc.mp3 vào thư mục music/ -->
+  <source src="music/non.mp3" type="audio/mpeg">
+</audio>
+<button class="music-btn" id="musicBtn" aria-label="Music">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+</button>
+<div class="music-label" id="musicLabel"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="nav-wrap">
+    <a href="#top" class="brand">
+      <div class="brand-mark">♪</div>
+      <div class="brand-text">
+        <b data-i18n="brand">Bức tranh chuyển động</b>
+        <span data-i18n="brand_sub">Hành trình giữ lửa dân gian</span>
+      </div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#ca-tru" data-i18n="nav1">Ca trù · Xẩm</a></li>
+        <li><a href="#dan-nhi" data-i18n="nav2">Đàn nhị</a></li>
+        <li><a href="#dan-tranh" data-i18n="nav3">Đàn tranh</a></li>
+        <li><a href="#thoi-dai-moi" data-i18n="nav4">Thời đại mới</a></li>
+        <li><a href="lien-he.html" data-i18n="nav5">Liên hệ</a></li>
+      </ul>
+    </nav>
+    <div class="lang-toggle">
+      <button id="btnVI" class="active" onclick="setLang('vi')">VI</button>
+      <button id="btnEN" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-notes" id="heroNotes"></div>
+  <div class="hero-inner">
+    <span class="eyebrow" data-i18n="hero_eyebrow"></span>
+    <h1 data-i18n-html="hero_title"></h1>
+    <p class="hero-sub" data-i18n="hero_sub"></p>
+    <div class="hero-cta">
+      <a href="#doors" class="btn btn-primary" data-i18n="hero_cta1"></a>
+      <a href="#thoi-dai-moi" class="btn btn-ghost" data-i18n="hero_cta2"></a>
+    </div>
+    <div class="scroll-hint" data-i18n="scroll_hint"></div>
+  </div>
+</section>
+
+<!-- SAPO -->
+<section class="container">
+  <div class="sapo reveal">
+    <span data-i18n="sapo_text"></span>
+    <cite data-i18n="sapo_cite"></cite>
+  </div>
+</section>
+
+<!-- ==================== 4 CÁNH CỬA ==================== -->
+<section class="container" id="doors">
+  <div class="section-head reveal">
+    <span class="section-kicker" data-i18n="doors_kicker"></span>
+    <h2 class="section-title" data-i18n-html="doors_title"></h2>
+    <p class="section-desc" data-i18n="doors_desc"></p>
+  </div>
+  <div class="doors">
+
+    <!-- CỬA 1: CA TRÙ -->
+    <div class="door reveal" onclick="openDoor(1)">
+      <div class="door-panel">
+        <div class="door-num">01</div>
+        <div class="door-icon">🏮</div>
+        <h3 data-i18n="door1_title"></h3>
+        <p data-i18n="door1_desc"></p>
+        <div class="enter" data-i18n="door_enter"></div>
+      </div>
+      <div class="door-inside">
+        <span class="door-inside-txt" data-i18n="door_open_catru">Hát · Ca trù</span>
+      </div>
+    </div>
+
+    <!-- CỬA 2: ĐÀN NHỊ -->
+    <div class="door reveal" onclick="openDoor(2)">
+      <div class="door-panel">
+        <div class="door-num">02</div>
+        <div class="door-icon">🎻</div>
+        <h3 data-i18n="door2_title"></h3>
+        <p data-i18n="door2_desc"></p>
+        <div class="enter" data-i18n="door_enter"></div>
+      </div>
+      <div class="door-inside">
+        <span class="door-inside-txt" data-i18n="door_open_nhi">Kéo · Nhị</span>
+      </div>
+    </div>
+
+    <!-- CỬA 3: ĐÀN TRANH -->
+    <div class="door reveal" onclick="openDoor(3)">
+      <div class="door-panel">
+        <div class="door-num">03</div>
+        <div class="door-icon">🎼</div>
+        <h3 data-i18n="door3_title"></h3>
+        <p data-i18n="door3_desc"></p>
+        <div class="enter" data-i18n="door_enter"></div>
+      </div>
+      <div class="door-inside">
+        <span class="door-inside-txt" data-i18n="door_open_tranh">Gảy · Tranh</span>
+      </div>
+    </div>
+
+    <!-- CỬA 4: THỜI ĐẠI MỚI -->
+    <div class="door reveal" onclick="openDoor(4)">
+      <div class="door-panel">
+        <div class="door-num">04</div>
+        <div class="door-icon">✨</div>
+        <h3 data-i18n="door4_title"></h3>
+        <p data-i18n="door4_desc"></p>
+        <div class="enter" data-i18n="door_enter"></div>
+      </div>
+      <div class="door-inside">
+        <span class="door-inside-txt" data-i18n="door_open_new">Hòa · Mới</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== HÀNH TRÌNH 1: CA TRÙ ==================== -->
+<section class="container journey" id="ca-tru">
+  <div class="journey-panel reveal">
+    <span class="journey-badge" data-i18n="j1_badge"></span>
+    <h2 data-i18n-html="j1_title"></h2>
+    <p data-i18n-html="j1_p1"></p>
+
+    <!-- BỐ CỤC ẢNH 1: 3 ảnh ngang — ảnh lớn bên trái, 2 ảnh nhỏ xếp dọc bên phải -->
+    <div class="photo-trio">
+      <figure class="photo photo-main">
+        <img src="images/ca-tru-2.jpg" alt="" loading="lazy">
+        <figcaption>[TIÊU ĐỀ]</figcaption>
+      </figure>
+      <div class="photo-stack">
+        <figure class="photo">
+          <img src="images/ca-tru-1.jpg" alt="" loading="lazy">
+          <figcaption>[TIÊU ĐỀ]</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="images/ca-tru-5.jpg" alt="" loading="lazy">
+          <figcaption>[TIÊU ĐỀ]</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="quote"><span data-i18n="j1_q1"></span><cite data-i18n="j1_c1"></cite></div>
+    <p data-i18n-html="j1_p2"></p>
+
+    <!-- BỐ CỤC ẢNH 2: 2 ảnh vuông đối xứng, chú thích dưới -->
+    <div class="photo-duo">
+      <figure class="photo">
+        <img src="images/hat-xam-1.jpg" alt="" loading="lazy">
+        <figcaption>[TIÊU ĐỀ]</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="images/hat-xam-2.jpg" alt="" loading="lazy">
+        <figcaption>[TIÊU ĐỀ]</figcaption>
+      </figure>
+    </div>
+
+    <div class="quote"><span data-i18n="j1_q2"></span><cite data-i18n="j1_c2"></cite></div>
+    <p data-i18n-html="j1_p3"></p>
+  </div>
+</section>
+
+<!-- ==================== HÀNH TRÌNH 2: ĐÀN NHỊ ==================== -->
+<section class="container journey" id="dan-nhi">
+  <div class="journey-panel reveal">
+    <span class="journey-badge" data-i18n="j2_badge"></span>
+    <h2 data-i18n-html="j2_title"></h2>
+    <p data-i18n-html="j2_p1"></p>
+
+    <!-- BỐ CỤC ẢNH 3: 2 ảnh nằm cạnh nhau, tỉ lệ 3:2 -->
+    <div class="photo-duo">
+      <figure class="photo">
+        <img src="images/dan-nhi-hoc.jpg" alt="" loading="lazy">
+        <figcaption>[TIÊU ĐỀ]</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="images/dan-nhi-pv.jpg" alt="" loading="lazy">
+        <figcaption>[TIÊU ĐỀ]</figcaption>
+      </figure>
+    </div>
+
+    <p data-i18n-html="j2_p2"></p>
+
+    <!-- VẬT LIỆU CHÍNH -->
+    <!-- ==================== VẬT LIỆU CHÍNH — BẮT ĐẦU ==================== -->
+<section class="matx" id="matx">
+  <div class="matx-head">
+    <span class="matx-kicker" data-matx="kicker">Vật liệu chính</span>
+    <h3 data-matx="title">🧰 Sáu nhóm vật liệu làm nên cây đàn nhị</h3>
+    <p data-matx="intro">Rê chuột để xem tên — bấm vào để đọc mô tả chi tiết.</p>
+  </div>
+
+  <div class="matx-stage">
+
+    <!-- Đàn nhị giữa tâm -->
+    <div class="matx-center">
+      <svg viewBox="0 0 220 400" aria-label="Đàn nhị">
+        <defs>
+          <linearGradient id="mWood" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#8B5A34"/>
+            <stop offset=".5" stop-color="#6C3925"/>
+            <stop offset="1" stop-color="#492F1F"/>
+          </linearGradient>
+          <linearGradient id="mSkin" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#F2E3C8"/>
+            <stop offset="1" stop-color="#C9A87C"/>
+          </linearGradient>
+          <radialGradient id="mBody">
+            <stop offset="0" stop-color="#7A4A2A"/>
+            <stop offset="1" stop-color="#3E2617"/>
+          </radialGradient>
+        </defs>
+        <rect x="100" y="40" width="20" height="250" rx="9" fill="url(#mWood)"/>
+        <path d="M110 40 Q110 14 88 18 Q72 22 80 38 Z" fill="#8B5A34"/>
+        <rect x="82" y="52" width="34" height="8" rx="4" fill="#B4946B"/>
+        <circle cx="82" cy="56" r="6" fill="#D8A657"/>
+        <rect x="104" y="74" width="34" height="8" rx="4" fill="#B4946B"/>
+        <circle cx="138" cy="78" r="6" fill="#D8A657"/>
+        <ellipse cx="110" cy="300" rx="56" ry="62" fill="url(#mBody)" stroke="#2A1B11" stroke-width="3"/>
+        <ellipse cx="110" cy="282" rx="50" ry="46" fill="url(#mSkin)" stroke="#8B5A34" stroke-width="2"/>
+        <ellipse cx="110" cy="282" rx="32" ry="29" fill="none" stroke="#B4946B" stroke-width="1.2" opacity=".7"/>
+        <rect x="98" y="262" width="24" height="7" rx="3" fill="#492F1F"/>
+        <line x1="106" y1="88" x2="106" y2="262" stroke="#E9D5B4" stroke-width="1.8"/>
+        <line x1="114" y1="88" x2="114" y2="262" stroke="#E9D5B4" stroke-width="1.8"/>
+        <path d="M20 210 Q110 188 210 215" fill="none" stroke="#B4946B" stroke-width="4" stroke-linecap="round"/>
+        <line x1="22" y1="214" x2="208" y2="219" stroke="#F2E3C8" stroke-width="1.6"/>
+      </svg>
+      <span class="matx-center-label" data-matx="center_label">ĐÀN NHỊ HOÀN CHỈNH</span>
+    </div>
+
+    <!-- 6 vật liệu (vị trí đặt bằng CSS) -->
+    <button class="matx-item" data-id="1" aria-label="Bầu đàn">
+      <div class="matx-float">
+        <div class="matx-thumb">
+          <img src="images/mat-bau.jpg" alt="Bầu đàn"
+               onerror="this.style.display='none';this.parentElement.textContent='🪵'">
+        </div>
+        <span class="matx-name" data-matx="1">Bầu đàn</span>
+      </div>
+    </button>
+
+    <button class="matx-item" data-id="2" aria-label="Mặt bịt da">
+      <div class="matx-float">
+        <div class="matx-thumb">
+          <img src="images/mat-da.jpg" alt="Mặt bịt da"
+               onerror="this.style.display='none';this.parentElement.textContent='🐍'">
+        </div>
+        <span class="matx-name" data-matx="2">Mặt bịt da</span>
+      </div>
+    </button>
+
+    <button class="matx-item" data-id="3" aria-label="Dọc nhị">
+      <div class="matx-float">
+        <div class="matx-thumb">
+          <img src="images/mat-cannhi.jpg" alt="Dọc nhị"
+               onerror="this.style.display='none';this.parentElement.textContent='🪵'">
+        </div>
+        <span class="matx-name" data-matx="3">Dọc nhị</span>
+      </div>
+    </button>
+
+    <button class="matx-item" data-id="4" aria-label="Phụ kiện">
+      <div class="matx-float">
+        <div class="matx-thumb">
+          <img src="images/mat-phukien.jpg" alt="Phụ kiện"
+               onerror="this.style.display='none';this.parentElement.textContent='⚙️'">
+        </div>
+        <span class="matx-name" data-matx="4">Phụ kiện</span>
+      </div>
+    </button>
+
+    <button class="matx-item" data-id="5" aria-label="Cung vĩ">
+      <div class="matx-float">
+        <div class="matx-thumb">
+          <img src="images/mat-cungvi.jpg" alt="Cung vĩ"
+               onerror="this.style.display='none';this.parentElement.textContent='🏹'">
+        </div>
+        <span class="matx-name" data-matx="5">Cung vĩ</span>
+      </div>
+    </button>
+
+    <button class="matx-item" data-id="6" aria-label="Nhựa thông">
+      <div class="matx-float">
+        <div class="matx-thumb">
+          <img src="images/mat-nhuathong.jpg" alt="Nhựa thông"
+               onerror="this.style.display='none';this.parentElement.textContent='🟡'">
+        </div>
+        <span class="matx-name" data-matx="6">Nhựa thông</span>
+      </div>
+    </button>
+
+    <!-- Thẻ chi tiết -->
+    <div class="matx-detail" id="matxDetail">
+      <button class="matx-close" id="matxClose" aria-label="Đóng">✕</button>
+      <div class="matx-detail-thumb" id="matxDetailThumb"></div>
+      <div class="matx-detail-body">
+        <h4 id="matxDetailTitle"></h4>
+        <p id="matxDetailDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nút chọn cho mobile -->
+  <div class="matx-chips">
+    <button class="matx-chip" data-id="1" data-matx="1">Bầu đàn</button>
+    <button class="matx-chip" data-id="2" data-matx="2">Mặt bịt da</button>
+    <button class="matx-chip" data-id="3" data-matx="3">Dọc nhị</button>
+    <button class="matx-chip" data-id="4" data-matx="4">Phụ kiện</button>
+    <button class="matx-chip" data-id="5" data-matx="5">Cung vĩ</button>
+    <button class="matx-chip" data-id="6" data-matx="6">Nhựa thông</button>
+  </div>
+</section>
+<!-- ==================== VẬT LIỆU CHÍNH — HẾT ==================== -->
+
+    <!-- ====================================================
+         GAME 1: TỰ TAY LÀM CÂY ĐÀN NHỊ (style mới như ảnh bạn gửi)
+         ==================================================== -->
+    <div class="craft-game" id="craftGame">
+      <h3 class="cg-title" data-i18n="cg_title"></h3>
+      <div class="cg-tabs" id="cgTabs"></div>
+
+      <div class="cg-body">
+        <!-- BÊN TRÁI: khung hình đàn -->
+        <div class="cg-canvas">
+          <div class="cg-svg-wrap" id="cgSvgWrap">
+            <!-- Đàn nhị sẽ được render động bởi JS -->
+          </div>
+          <div class="cg-progress"><i id="cgProg"></i></div>
+        </div>
+
+        <!-- BÊN PHẢI: điều khiển bước -->
+        <div class="cg-controls">
+          <h4 class="cg-step-title" id="cgStepTitle"></h4>
+          <div class="cg-options" id="cgOptions"></div>
+          <div class="cg-action-row">
+            <button class="cg-btn-action" id="cgActionBtn"></button>
+          </div>
+          <p class="cg-hint" id="cgHint"></p>
+          <button class="cg-next" id="cgNext" disabled>
+            <span data-i18n="cg_next">Bước tiếp →</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BỘ SƯU TẬP ẢNH TỪNG BƯỚC (tương tác click xem ảnh) -->
+    <div class="step-gallery">
+      <h3 class="sg-title" data-i18n="sg_title"></h3>
+      <div class="sg-steps" id="sgSteps"></div>
+      <div class="sg-viewer">
+        <button class="sg-nav sg-prev" id="sgPrev">‹</button>
+        <div class="sg-images" id="sgImages"></div>
+        <button class="sg-nav sg-next" id="sgNext">›</button>
+      </div>
+      <p class="sg-counter" id="sgCounter"></p>
+    </div>
+
+    <!-- LƯU Ý -->
+    <div class="craft-note">
+      <strong data-i18n="note_title"></strong>
+      <ul>
+        <li data-i18n="note_1"></li>
+        <li data-i18n="note_2"></li>
+      </ul>
+    </div>
+
+    <!-- ====================================================
+         GAME 2: GIẢ LẬP CHƠI ĐÀN NHỊ
+         ==================================================== -->
+    <div class="sim-wrap">
+      <h3 data-i18n="game2_title"></h3>
+      <p class="sub" data-i18n="game2_sub"></p>
+      <div class="sim-nhi" id="simNhi">
+        <svg viewBox="0 0 300 380" width="100%">
+          <defs>
+            <linearGradient id="woodG2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#8B5A34"/><stop offset=".5" stop-color="#6C3925"/>
+              <stop offset="1" stop-color="#492F1F"/>
+            </linearGradient>
+            <radialGradient id="bodyG2">
+              <stop offset="0" stop-color="#7A4A2A"/><stop offset="1" stop-color="#3E2617"/>
+            </radialGradient>
+          </defs>
+          <rect x="140" y="40" width="20" height="230" rx="9" fill="url(#woodG2)"/>
+          <path d="M150 40 Q150 14 128 18 Q112 22 120 38 Z" fill="#8B5A34"/>
+          <rect x="122" y="52" width="34" height="8" rx="4" fill="#B4946B"/>
+          <circle cx="122" cy="56" r="6" fill="#D8A657"/>
+          <rect x="144" y="74" width="34" height="8" rx="4" fill="#B4946B"/>
+          <circle cx="178" cy="78" r="6" fill="#D8A657"/>
+          <ellipse cx="150" cy="285" rx="52" ry="58" fill="url(#bodyG2)" stroke="#2A1B11" stroke-width="3"/>
+          <ellipse cx="150" cy="270" rx="46" ry="42" fill="#E4CFAF" stroke="#8B5A34" stroke-width="2"/>
+          <rect x="138" y="252" width="24" height="7" rx="3" fill="#492F1F"/>
+          <line x1="146" y1="86" x2="146" y2="252" stroke="#E9D5B4" stroke-width="1.6"/>
+          <line x1="154" y1="86" x2="154" y2="252" stroke="#E9D5B4" stroke-width="1.6"/>
+          <path d="M60 200 Q150 178 250 205" fill="none" stroke="#B4946B" stroke-width="4" stroke-linecap="round"/>
+          <line x1="62" y1="204" x2="248" y2="209" stroke="#F2E3C8" stroke-width="1.6"/>
+        </svg>
+      </div>
+      <div class="sim-strings">
+        <button class="str-btn" data-string="0"><span data-i18n="game2_s1"></span> <small data-i18n="game2_s1n"></small></button>
+        <button class="str-btn" data-string="1"><span data-i18n="game2_s2"></span> <small data-i18n="game2_s2n"></small></button>
+      </div>
+      <p class="sim-keys" data-i18n-html="game2_keys"></p>
+      <div class="wave" id="wave"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== HÀNH TRÌNH 3: ĐÀN TRANH ==================== -->
+<section class="container journey" id="dan-tranh">
+  <div class="journey-panel reveal">
+    <span class="journey-badge" data-i18n="j3_badge"></span>
+    <h2 data-i18n-html="j3_title"></h2>
+    <p data-i18n-html="j3_p1"></p>
+
+    <!-- BỐ CỤC ẢNH 4: ảnh lớn bên trên, 2 ảnh nhỏ bên dưới -->
+    <div class="photo-feature">
+      <figure class="photo photo-wide">
+        <img src="images/dantranh-3.jpg" alt="" loading="lazy">
+        <figcaption>[TIÊU ĐỀ]</figcaption>
+      </figure>
+      <div class="photo-row">
+        <figure class="photo">
+          <img src="images/dantranh-1.jpg" alt="" loading="lazy">
+          <figcaption>[TIÊU ĐỀ]</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="images/dantranh-2.jpg" alt="" loading="lazy">
+          <figcaption>[TIÊU ĐỀ]</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <p data-i18n-html="j3_p2"></p>
+    <div class="quote"><span data-i18n="j3_q1"></span><cite data-i18n="j3_c1"></cite></div>
+    <p data-i18n-html="j3_p3"></p>
+
+    <!-- ====================================================
+         GAME 3: GIẢ LẬP CHƠI ĐÀN TRANH
+         ==================================================== -->
+    <div class="sim-wrap tranh-sim">
+      <h3 data-i18n="game3_title"></h3>
+      <p class="sub" data-i18n="game3_sub"></p>
+      <div class="tranh-board" id="tranhBoard">
+        <!-- 17 dây đàn tranh sẽ được render động -->
+      </div>
+      <p class="sim-keys" data-i18n-html="game3_keys"></p>
+      <div class="wave" id="wave3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== HÀNH TRÌNH 4: THỜI ĐẠI MỚI ==================== -->
+<section class="container journey" id="thoi-dai-moi">
+  <div class="journey-panel reveal">
+    <span class="journey-badge" data-i18n="j4_badge"></span>
+    <h2 data-i18n-html="j4_title"></h2>
+    <p data-i18n-html="j4_p1"></p>
+    <p data-i18n-html="j4_p2"></p>
+
+    <!-- BỐ CỤC ẢNH 5: 3 ảnh tam giác so le -->
+    <div class="photo-triptych">
+      <figure class="photo photo-t1">
+        <img src="images/phu-an-1.jpg" alt="" loading="lazy">
+        <figcaption>[TIÊU ĐỀ]</figcaption>
+      </figure>
+      <figure class="photo photo-t2">
+        <img src="images/phu-an-2.jpg" alt="" loading="lazy">
+        <figcaption>[TIÊU ĐỀ]</figcaption>
+      </figure>
+      <figure class="photo photo-t3">
+        <img src="images/phu-an-3.jpg" alt="" loading="lazy">
+        <figcaption>[TIÊU ĐỀ]</figcaption>
+      </figure>
+    </div>
+
+    <p data-i18n-html="j4_p3"></p>
+    <p data-i18n-html="j4_p4"></p>
+    <p data-i18n-html="j4_p5"></p>
+  </div>
+</section>
+
+<!-- ==================== VIDEO CUỐI BÀI ==================== -->
+<section class="container video-section">
+  <div class="section-head reveal">
+    <span class="section-kicker" data-i18n="vid_kicker"></span>
+    <h2 class="section-title" data-i18n-html="vid_title"></h2>
+    <p class="section-desc" data-i18n="vid_desc"></p>
+  </div>
+  <div class="video-frame reveal">
+    <!-- [CHÈN VIDEO] Thay VIDEO_ID_HERE bằng ID YouTube hoặc đường dẫn file mp4 -->
+    <!-- Ví dụ YouTube: src="https://www.youtube.com/embed/VIDEO_ID_HERE" -->
+    <!-- Ví dụ file local: <video controls src="videos/final.mp4"></video> -->
+    <iframe id="finalVideo" src="https://www.youtube.com/embed/VIDEO_ID_HERE"
+            title="Video cuối bài" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+  </div>
+</section>
+
+<!-- ==================== POLL + COMMENT ==================== -->
+<section class="container" id="tuong-tac">
+  <div class="section-head reveal">
+    <span class="section-kicker" data-i18n="inter_kicker"></span>
+    <h2 class="section-title" data-i18n-html="inter_title"></h2>
+    <p class="section-desc" data-i18n="inter_desc"></p>
+  </div>
+  <div class="interact-grid">
+    <div class="card-panel reveal">
+      <h3 data-i18n="poll_title"></h3>
+      <p class="hint" data-i18n="poll_hint"></p>
+      <div id="pollList"></div>
+      <button class="poll-btn" id="pollBtn" disabled data-i18n="poll_btn"></button>
+      <p class="poll-total" id="pollTotal"></p>
+    </div>
+    <div class="card-panel reveal">
+      <h3 data-i18n="cmt_title"></h3>
+      <p class="hint" data-i18n="cmt_hint"></p>
+      <div class="comment-form">
+        <input type="text" id="cName" data-i18n-ph="cmt_name_ph" maxlength="40">
+        <textarea id="cText" rows="3" data-i18n-ph="cmt_text_ph" maxlength="300"></textarea>
+        <button id="cSend" data-i18n="cmt_send"></button>
+      </div>
+      <p class="comment-count" id="cCount"></p>
+      <div id="commentList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo" data-i18n="foot_logo"></div>
+  <p data-i18n="foot_text"></p>
+  <div class="cr" data-i18n="foot_cr"></div>
+</footer>
+
+<script src="js/i18n.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
