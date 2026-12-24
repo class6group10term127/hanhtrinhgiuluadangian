@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bức tranh chuyển động — Giữ lửa nghệ thuật dân gian</title>
+<title>A Motion Picture Keeping Folk Art Alive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,600&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,600;1,900&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
@@ -21,14 +21,18 @@
 </button>
 <div class="music-label" id="musicLabel"></div>
 
+
 <!-- HEADER -->
 <header>
   <div class="nav-wrap">
     <a href="#top" class="brand">
-      <div class="brand-mark">♪</div>
+      <!-- LOGO CỦA BẠN -->
+      <div class="brand-logo">
+        <img src="BCTT WEB LOGO (1).png" alt="Logo" onerror="this.style.display='none';this.parentElement.innerHTML='<span>♪</span>'">
+      </div>
       <div class="brand-text">
-        <b data-i18n="brand">Bức tranh chuyển động</b>
-        <span data-i18n="brand_sub">Hành trình giữ lửa dân gian</span>
+        <b data-i18n="brand">HEARITAGE</b>
+        <span data-i18n="brand_sub">The journey to keep folk fire alive</span>
       </div>
     </a>
     <nav>
@@ -36,469 +40,972 @@
         <li><a href="#ca-tru" data-i18n="nav1">Ca trù · Xẩm</a></li>
         <li><a href="#dan-nhi" data-i18n="nav2">Đàn nhị</a></li>
         <li><a href="#dan-tranh" data-i18n="nav3">Đàn tranh</a></li>
-        <li><a href="#thoi-dai-moi" data-i18n="nav4">Thời đại mới</a></li>
-        <li><a href="lien-he.html" data-i18n="nav5">Liên hệ</a></li>
+        <li><a href="#thoi-dai-moi" data-i18n="nav4">Modern Era</a></li>
+        <li><a href="lien-he.html" data-i18n="nav5">Contact</a></li>
       </ul>
     </nav>
     <div class="lang-toggle">
-      <button id="btnVI" class="active" onclick="setLang('vi')">VI</button>
-      <button id="btnEN" onclick="setLang('en')">EN</button>
+      <button id="btnVI" onclick="setLang('vi')">VI</button>
+      <button id="btnEN" class="active" onclick="setLang('en')">EN</button>
     </div>
   </div>
 </header>
 
-<!-- HERO -->
-<section class="hero" id="top">
+<!-- ==================== MASTHEAD ==================== -->
+<section class="masthead" id="top">
+  
+
+  <!-- ẢNH MỜ PHỦ TOÀN KHUNG MASTHEAD -->
+  <img class="masthead-bg-img" src="phu-an-2.jpg" alt="" aria-hidden="true">
+
+  <!-- Lớp phủ tối màu ấm -->
+  <div class="masthead-bg-overlay" aria-hidden="true"></div>
+
+  <!-- Nốt nhạc bay nền -->
   <div class="hero-notes" id="heroNotes"></div>
-  <div class="hero-inner">
-    <span class="eyebrow" data-i18n="hero_eyebrow"></span>
-    <h1 data-i18n-html="hero_title"></h1>
-    <p class="hero-sub" data-i18n="hero_sub"></p>
-    <div class="hero-cta">
-      <a href="#doors" class="btn btn-primary" data-i18n="hero_cta1"></a>
-      <a href="#thoi-dai-moi" class="btn btn-ghost" data-i18n="hero_cta2"></a>
-    </div>
-    <div class="scroll-hint" data-i18n="scroll_hint"></div>
-  </div>
-</section>
 
-<!-- SAPO -->
-<section class="container">
-  <div class="sapo reveal">
-    <span data-i18n="sapo_text"></span>
-    <cite data-i18n="sapo_cite"></cite>
-  </div>
-</section>
+  <div class="masthead-inner">
 
-<!-- ==================== 4 CÁNH CỬA ==================== -->
-<section class="container" id="doors">
-  <div class="section-head reveal">
-    <span class="section-kicker" data-i18n="doors_kicker"></span>
-    <h2 class="section-title" data-i18n-html="doors_title"></h2>
-    <p class="section-desc" data-i18n="doors_desc"></p>
-  </div>
-  <div class="doors">
-
-    <!-- CỬA 1: CA TRÙ -->
-    <div class="door reveal" onclick="openDoor(1)">
-      <div class="door-panel">
-        <div class="door-num">01</div>
-        <div class="door-icon">🏮</div>
-        <h3 data-i18n="door1_title"></h3>
-        <p data-i18n="door1_desc"></p>
-        <div class="enter" data-i18n="door_enter"></div>
-      </div>
-      <div class="door-inside">
-        <span class="door-inside-txt" data-i18n="door_open_catru">Hát · Ca trù</span>
-      </div>
+    <!-- CỘT TRÁI: TÊN BÁO + SAPO -->
+    <div class="masthead-text">
+      <h1 class="masthead-title" data-i18n-html="hero_title">
+        Bức tranh <em>chuyển động</em><br>duy trì nghệ thuật dân gian
+      </h1>
+      <p class="masthead-sapo" data-i18n="sapo_text">
+        Trong nhịp sống hối hả của thời đại số, vẫn có những con người ngày đêm bền bỉ thắp lửa cho nghệ thuật truyền thống. Từ lớp học miễn phí giữa Hà Nội, xưởng chế tác nhạc cụ thủ công đến những người trẻ dám làm mới di sản, tất cả viết nên hành trình để âm nhạc dân tộc không bị lãng quên.
+      </p>
     </div>
 
-    <!-- CỬA 2: ĐÀN NHỊ -->
-    <div class="door reveal" onclick="openDoor(2)">
-      <div class="door-panel">
-        <div class="door-num">02</div>
-        <div class="door-icon">🎻</div>
-        <h3 data-i18n="door2_title"></h3>
-        <p data-i18n="door2_desc"></p>
-        <div class="enter" data-i18n="door_enter"></div>
-      </div>
-      <div class="door-inside">
-        <span class="door-inside-txt" data-i18n="door_open_nhi">Kéo · Nhị</span>
-      </div>
-    </div>
+    <!-- CỘT PHẢI: 4 ẢNH SO LE -->
+    <div class="gallery-wrap">
+      <div class="gallery-4">
+        <div class="row row-top">
+          <figure class="item item-1">
+            <div class="item-img"><img src="catrubia.jpg" alt="" loading="lazy"></div>
 
-    <!-- CỬA 3: ĐÀN TRANH -->
-    <div class="door reveal" onclick="openDoor(3)">
-      <div class="door-panel">
-        <div class="door-num">03</div>
-        <div class="door-icon">🎼</div>
-        <h3 data-i18n="door3_title"></h3>
-        <p data-i18n="door3_desc"></p>
-        <div class="enter" data-i18n="door_enter"></div>
-      </div>
-      <div class="door-inside">
-        <span class="door-inside-txt" data-i18n="door_open_tranh">Gảy · Tranh</span>
-      </div>
-    </div>
+          </figure>
+          <figure class="item item-2">
+            <div class="item-img"><img src="dannhibia.jpg" alt="" loading="lazy"></div>
 
-    <!-- CỬA 4: THỜI ĐẠI MỚI -->
-    <div class="door reveal" onclick="openDoor(4)">
-      <div class="door-panel">
-        <div class="door-num">04</div>
-        <div class="door-icon">✨</div>
-        <h3 data-i18n="door4_title"></h3>
-        <p data-i18n="door4_desc"></p>
-        <div class="enter" data-i18n="door_enter"></div>
-      </div>
-      <div class="door-inside">
-        <span class="door-inside-txt" data-i18n="door_open_new">Hòa · Mới</span>
+          </figure>
+        </div>
+
+        <div class="row row-bottom">
+          <figure class="item item-3">
+            <div class="item-img"><img src="dantranh-3.jpg" alt="" loading="lazy"></div>
+           
+          </figure>
+          <figure class="item item-4">
+            <div class="item-img"><img src="phuanbia.jpg" alt="" loading="lazy"></div>
+           
+          </figure>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ==================== HÀNH TRÌNH 1: CA TRÙ ==================== -->
+<!-- ==================== DẢI KHUÔNG NHẠC GIỮA MASTHEAD & 4 CÁNH CỬA ==================== -->
+<div class="music-staff" aria-hidden="true">
+  <div class="staff-lines">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="staff-notes" id="staffNotes"></div>
+</div>
+<!-- ==================== BẢN ĐỒ 4 CÁNH CỬA ==================== -->
+<section class="folk-map-section" id="hanh-trinh-map">
+  <div class="fm-header">
+    <span class="fm-kicker" data-i18n="doors_kicker">BỐN CÁNH CỬA</p></span>
+    <h2 class="fm-title" data-i18n="doors_title" >Mỗi hành trình là một cánh cửa</h2>
+  </div>
+
+  <div class="fm-board">
+    <!-- Con đường uốn lượn nằm giữa -->
+    <svg class="fm-road-svg" viewBox="0 0 1200 660" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M 20 330 C 180 210, 340 450, 520 330 C 700 210, 860 450, 1180 330"
+            fill="none" stroke="#3a1c0d" stroke-width="64" stroke-linecap="round"/>
+      <path d="M 20 330 C 180 210, 340 450, 520 330 C 700 210, 860 450, 1180 330"
+            fill="none" stroke="#9b5c2e" stroke-width="46" stroke-linecap="round"/>
+      <path d="M 20 330 C 180 210, 340 450, 520 330 C 700 210, 860 450, 1180 330"
+            fill="none" stroke="#f3b15a" stroke-width="5" stroke-dasharray="18 20" stroke-linecap="round" opacity="0.9"/>
+    </svg>
+
+    <!-- ==================== 4 DẤU MỐC CÓ NHÁNH CHỈ VÀO CỬA ==================== -->
+    <!-- Mốc 01: trên đường, nhánh chỉ LÊN cửa 01 -->
+    <div class="fm-mile mile-1">
+      <span class="mile-num">01</span>
+      
+    </div>
+
+    <!-- Mốc 02: trên đường, nhánh chỉ XUỐNG cửa 02 -->
+    <div class="fm-mile mile-2">
+  
+      <span class="mile-num">02</span>
+    </div>
+
+    <!-- Mốc 03: trên đường, nhánh chỉ LÊN cửa 03 -->
+    <div class="fm-mile mile-3">
+      <span class="mile-num">03</span>
+
+    </div>
+
+    <!-- Mốc 04: trên đường, nhánh chỉ XUỐNG cửa 04 -->
+    <div class="fm-mile mile-4">
+      
+      <span class="mile-num">04</span>
+    </div>
+
+    <!-- ==================== TRẠM 01 (TRÊN) ==================== -->
+    <div class="fm-stop fm-top" data-door="1" style="--x: 19%;">
+      <div class="fm-photos-wrap">
+        <div class="fm-prop prop-left" title="Phách gỗ">
+          <svg viewBox="0 0 64 64"><rect x="10" y="18" width="34" height="12" rx="4" fill="#e0b062" transform="rotate(-16 10 18)"/><rect x="16" y="34" width="34" height="12" rx="4" fill="#c98a3c" transform="rotate(14 16 34)"/></svg>
+        </div>
+        <div class="fm-prop prop-right" title="Đàn đáy">
+          <svg viewBox="0 0 64 64"><rect x="28" y="8" width="7" height="34" rx="3" fill="#6b3b1d"/><ellipse cx="31" cy="46" rx="14" ry="12" fill="#8f4f22" stroke="#e0b062" stroke-width="2"/><line x1="31" y1="12" x2="31" y2="44" stroke="#f5deb8" stroke-width="1.5"/></svg>
+        </div>
+
+        <div class="fm-photo-pair">
+          <figure class="fm-photo"><img src="hanhtritru.JPG" alt="Ca trù Bích Câu" loading="lazy"></figure>
+          <figure class="fm-photo"><img src="hanhtrinhxam.jpg" alt="Nghệ nhân Hát xẩm" loading="lazy"></figure>
+        </div>
+      </div>
+
+      <button class="fm-door-card">
+        <div class="fm-door-inline">
+          <div class="fm-door-svg" aria-hidden="true">
+            <svg viewBox="0 0 240 420">
+              <defs>
+                <linearGradient id="dWood1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B5A34"/><stop offset=".5" stop-color="#6C3925"/><stop offset="1" stop-color="#4a2a16"/></linearGradient>
+                <linearGradient id="dPanel1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4a2a"/><stop offset="1" stop-color="#59331b"/></linearGradient>
+              </defs>
+              <rect x="6" y="6" width="228" height="408" rx="8" fill="#3a2110"/>
+              <rect x="18" y="18" width="204" height="384" rx="4" fill="url(#dWood1)" stroke="#2a160a" stroke-width="3"/>
+              <rect x="40" y="42" width="160" height="130" rx="4" fill="url(#dPanel1)" stroke="#2a160a" stroke-width="2"/>
+              <rect x="40" y="200" width="160" height="170" rx="4" fill="url(#dPanel1)" stroke="#2a160a" stroke-width="2"/>
+              <circle cx="120" cy="107" r="26" fill="none" stroke="#d8a657" stroke-width="1.6" opacity=".75"/>
+              <circle cx="196" cy="210" r="11" fill="#d8a657" stroke="#7a4a2a" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <div class="fm-door-text">
+            <div class="fm-door-top"><span class="fm-icon">🏮</span></div>
+            <h3 class="fm-name" data-i18n="door1_title">Những lớp học “0 đồng” đánh thức tình yêu Ca trù, Hát xẩm</h3>
+          </div>
+        </div>
+      </button>
+    </div>
+
+    <!-- ==================== TRẠM 03 (TRÊN) ==================== -->
+    <div class="fm-stop fm-top" data-door="3" style="--x: 61%;">
+      <div class="fm-photos-wrap">
+        <div class="fm-prop prop-left" title="Đàn tranh 17 dây">
+          <svg viewBox="0 0 84 48"><path d="M 4 26 L 76 18 L 80 30 L 8 38 Z" fill="#8f4f22" stroke="#3a1c0d" stroke-width="2"/><line x1="10" y1="28" x2="74" y2="21" stroke="#f7e7cf" stroke-width="1.4"/><line x1="12" y1="32" x2="77" y2="25" stroke="#f7e7cf" stroke-width="1.4"/></svg>
+        </div>
+        <div class="fm-prop prop-right" title="Nốt nhạc">
+          <svg viewBox="0 0 56 56"><text x="6" y="38" font-size="34" fill="#f3b15a">♪</text></svg>
+        </div>
+
+        <div class="fm-photo-pair">
+          <figure class="fm-photo"><img src="hanhtrinhtranh1.JPG" alt="Cô gái đàn tranh" loading="lazy"></figure>
+        </div>
+      </div>
+
+      <button class="fm-door-card">
+        <div class="fm-door-inline">
+          <div class="fm-door-svg" aria-hidden="true">
+            <svg viewBox="0 0 240 420">
+              <defs>
+                <linearGradient id="dWood3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6f4224"/><stop offset=".5" stop-color="#512c17"/><stop offset="1" stop-color="#381d0d"/></linearGradient>
+                <linearGradient id="dPanel3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5e371c"/><stop offset="1" stop-color="#422311"/></linearGradient>
+              </defs>
+              <rect x="6" y="6" width="228" height="408" rx="8" fill="#28150a"/>
+              <rect x="18" y="18" width="204" height="384" rx="4" fill="url(#dWood3)" stroke="#1e0f06" stroke-width="3"/>
+              <rect x="40" y="42" width="160" height="130" rx="4" fill="url(#dPanel3)" stroke="#1e0f06" stroke-width="2"/>
+              <rect x="40" y="200" width="160" height="170" rx="4" fill="url(#dPanel3)" stroke="#1e0f06" stroke-width="2"/>
+              <circle cx="120" cy="107" r="26" fill="none" stroke="#d8a657" stroke-width="1.6" opacity=".7"/>
+              <circle cx="196" cy="210" r="11" fill="#d8a657" stroke="#512c17" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <div class="fm-door-text">
+            <div class="fm-door-top"><span class="fm-icon">🎼</span></div>
+            <h3 class="fm-name"data-i18n="door3_title">Cô gái trẻ và mối duyên lành với cây đàn tranh 17 dây</h3>
+          </div>
+        </div>
+      </button>
+    </div>
+
+    <!-- ==================== TRẠM 02 (DƯỚI) ==================== -->
+    <div class="fm-stop fm-bottom" data-door="2" style="--x: 41%;">
+      <button class="fm-door-card">
+        <div class="fm-door-inline">
+          <div class="fm-door-svg" aria-hidden="true">
+            <svg viewBox="0 0 240 420">
+              <defs>
+                <linearGradient id="dWood2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c4d2a"/><stop offset=".5" stop-color="#5c3319"/><stop offset="1" stop-color="#3f210f"/></linearGradient>
+                <linearGradient id="dPanel2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a3f22"/><stop offset="1" stop-color="#4b2914"/></linearGradient>
+              </defs>
+              <rect x="6" y="6" width="228" height="408" rx="8" fill="#2f190c"/>
+              <rect x="18" y="18" width="204" height="384" rx="4" fill="url(#dWood2)" stroke="#241208" stroke-width="3"/>
+              <rect x="40" y="42" width="160" height="130" rx="4" fill="url(#dPanel2)" stroke="#241208" stroke-width="2"/>
+              <rect x="40" y="200" width="160" height="170" rx="4" fill="url(#dPanel2)" stroke="#241208" stroke-width="2"/>
+              <circle cx="120" cy="107" r="26" fill="none" stroke="#e0b060" stroke-width="1.6" opacity=".7"/>
+              <circle cx="196" cy="210" r="11" fill="#e0b060" stroke="#5c3319" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <div class="fm-door-text">
+            <div class="fm-door-top"><span class="fm-icon">🎻</span></div>
+            <h3 class="fm-name"data-i18n="door2_title">Chuyện nghề chế tác đàn nhị</h3>
+          </div>
+        </div>
+      </button>
+
+      <div class="fm-photos-wrap">
+        <div class="fm-prop prop-left" title="Đàn nhị">
+          <svg viewBox="0 0 56 76"><rect x="22" y="6" width="7" height="40" rx="3" fill="#6f3d1b"/><ellipse cx="25" cy="54" rx="14" ry="16" fill="#442412" stroke="#e0b062" stroke-width="2.2"/><line x1="25" y1="10" x2="25" y2="52" stroke="#f5deb8" stroke-width="1.5"/></svg>
+        </div>
+        <div class="fm-prop prop-right" title="Cọ chế tác">
+          <svg viewBox="0 0 64 64"><rect x="12" y="42" width="40" height="10" rx="3" fill="#8f5628"/><rect x="26" y="16" width="12" height="26" rx="4" fill="#d9a441"/></svg>
+        </div>
+
+        <div class="fm-photo-pair">
+          <figure class="fm-photo"><img src="hanhtrinhdan.jpg" alt="Chế tác đàn nhị" loading="lazy"></figure>
+          <figure class="fm-photo"><img src="hanhtrinhnhi2.jpg" alt="Xưởng làm đàn nhị" loading="lazy"></figure>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TRẠM 04 (DƯỚI) ==================== -->
+    <div class="fm-stop fm-bottom" data-door="4" style="--x: 83%;">
+      <button class="fm-door-card" >
+        <div class="fm-door-inline">
+          <div class="fm-door-svg" aria-hidden="true">
+            <svg viewBox="0 0 240 420">
+              <defs>
+                <linearGradient id="dWood4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#84502b"/><stop offset=".5" stop-color="#633820"/><stop offset="1" stop-color="#432313"/></linearGradient>
+                <linearGradient id="dPanel4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#704326"/><stop offset="1" stop-color="#4d2a15"/></linearGradient>
+              </defs>
+              <rect x="6" y="6" width="228" height="408" rx="8" fill="#321a0d"/>
+              <rect x="18" y="18" width="204" height="384" rx="4" fill="url(#dWood4)" stroke="#251107" stroke-width="3"/>
+              <rect x="40" y="42" width="160" height="130" rx="4" fill="url(#dPanel4)" stroke="#251107" stroke-width="2"/>
+              <rect x="40" y="200" width="160" height="170" rx="4" fill="url(#dPanel4)" stroke="#251107" stroke-width="2"/>
+              <circle cx="120" cy="107" r="26" fill="none" stroke="#f0c070" stroke-width="1.6" opacity=".75"/>
+              <circle cx="196" cy="210" r="11" fill="#f0c070" stroke="#633820" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <div class="fm-door-text">
+            <div class="fm-door-top"><span class="fm-icon">✨</span></div>
+            <h3 class="fm-name"data-i18n="door4_title">Sự hòa quyện giữa âm nhạc truyền thống &amp; hiện đại</h3>
+          </div>
+        </div>
+      </button>
+
+      <div class="fm-photos-wrap">
+        <div class="fm-prop prop-left" title="Đàn bầu">
+          <svg viewBox="0 0 76 44"><line x1="6" y1="24" x2="68" y2="20" stroke="#8f4f22" stroke-width="5" stroke-linecap="round"/><circle cx="20" cy="22" r="9" fill="#5a3318" stroke="#e0b062" stroke-width="2"/></svg>
+        </div>
+        <div class="fm-prop prop-right" title="Âm thanh điện tử">
+          <svg viewBox="0 0 64 64"><rect x="8" y="18" width="48" height="28" rx="6" fill="#3a1c0d" stroke="#f3b15a" stroke-width="2"/><circle cx="22" cy="32" r="5" fill="#f3b15a"/><circle cx="42" cy="32" r="5" fill="#f3b15a"/></svg>
+        </div>
+
+        <div class="fm-photo-pair">
+          <figure class="fm-photo"><img src="hanhtrinhphuan2.jpg" alt="Phú An biểu diễn" loading="lazy"></figure>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- ==================== DẢI ÂM NHẠC UỐN LƯỢN NGĂN CÁCH SECTION ==================== -->
+<div class="music-divider-wave" aria-hidden="true">
+  <svg class="mdw-svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="mdwWaveGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#442512"/>
+        <stop offset="50%" stop-color="#9a582b"/>
+        <stop offset="100%" stop-color="#442512"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Dải nền uốn lượn -->
+    <path d="M 0 64 C 240 10, 420 110, 720 60 C 1020 10, 1200 110, 1440 56"
+          fill="none" stroke="url(#mdwWaveGrad)" stroke-width="44" stroke-linecap="round" opacity=".85"/>
+    <path d="M 0 64 C 240 10, 420 110, 720 60 C 1020 10, 1200 110, 1440 56"
+          fill="none" stroke="#f3b15a" stroke-width="2.5" opacity=".65"/>
+
+    <!-- 5 dòng kẻ uốn theo sóng -->
+    <g fill="none" stroke="#ffd98a" stroke-width="1.2" opacity=".45">
+      <path d="M 0 52 C 240 -2, 420 98, 720 48 C 1020 -2, 1200 98, 1440 44"/>
+      <path d="M 0 57 C 240 3, 420 103, 720 53 C 1020 3, 1200 103, 1440 49"/>
+      <path d="M 0 62 C 240 8, 420 108, 720 58 C 1020 8, 1200 108, 1440 54"/>
+      <path d="M 0 67 C 240 13, 420 113, 720 63 C 1020 13, 1200 113, 1440 59"/>
+      <path d="M 0 72 C 240 18, 420 118, 720 68 C 1020 18, 1200 118, 1440 64"/>
+    </g>
+
+    <!-- Các nốt nhạc bay dọc theo sóng -->
+    <g class="mdw-notes" fill="#ffd98a" font-family="'Playfair Display', serif" font-weight="700">
+      <text x="140" y="46" font-size="26">♪</text>
+      <text x="360" y="88" font-size="22">♫</text>
+      <text x="560" y="46" font-size="28">♪</text>
+      <text x="760" y="52" font-size="24">♩</text>
+      <text x="980" y="86" font-size="26">♫</text>
+      <text x="1180" y="46" font-size="24">♪</text>
+      <text x="1340" y="68" font-size="28">♬</text>
+    </g>
+  </svg>
+</div>
+
+<!-- ==================== CÁNH CỬA 1 ==================== -->
+<section class="door-intro" data-door="1">
+  
+  <div class="door-stage">
+    <div class="door-frame" onclick="openJourneyDoor(this, 1)">
+      <div class="door-leaf">
+        <!-- Cánh cửa gỗ -->
+        <svg viewBox="0 0 240 420" class="door-svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="wood1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#8B5A34"/>
+              <stop offset=".5" stop-color="#6C3925"/>
+              <stop offset="1" stop-color="#4a2a16"/>
+            </linearGradient>
+            <linearGradient id="panel1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#7a4a2a"/>
+              <stop offset="1" stop-color="#59331b"/>
+            </linearGradient>
+          </defs>
+          <!-- Khung gỗ -->
+          <rect x="6" y="6" width="228" height="408" rx="8" fill="#3a2110"/>
+          <!-- Cánh cửa -->
+          <rect x="18" y="18" width="204" height="384" rx="4" fill="url(#wood1)" stroke="#2a160a" stroke-width="3"/>
+          <!-- Vân gỗ dọc -->
+          <g stroke="#3d2414" stroke-width="1" opacity=".35">
+            <line x1="45" y1="20" x2="45" y2="400"/><line x1="80" y1="20" x2="80" y2="400"/>
+            <line x1="115" y1="20" x2="115" y2="400"/><line x1="150" y1="20" x2="150" y2="400"/>
+            <line x1="185" y1="20" x2="185" y2="400"/>
+          </g>
+          <!-- Ô chạm khắc trên -->
+          <rect x="40" y="42" width="160" height="130" rx="4" fill="url(#panel1)" stroke="#2a160a" stroke-width="2"/>
+          <rect x="52" y="54" width="136" height="106" rx="3" fill="none" stroke="#a67c52" stroke-width="1.2" opacity=".6"/>
+          <!-- Ô chạm khắc dưới -->
+          <rect x="40" y="200" width="160" height="170" rx="4" fill="url(#panel1)" stroke="#2a160a" stroke-width="2"/>
+          <rect x="52" y="212" width="136" height="146" rx="3" fill="none" stroke="#a67c52" stroke-width="1.2" opacity=".6"/>
+          <!-- Hoa văn giữa -->
+          <circle cx="120" cy="107" r="26" fill="none" stroke="#d8a657" stroke-width="1.6" opacity=".75"/>
+          <circle cx="120" cy="107" r="12" fill="#d8a657" opacity=".5"/>
+          <circle cx="120" cy="285" r="34" fill="none" stroke="#d8a657" stroke-width="1.6" opacity=".75"/>
+          <path d="M120 255 L138 285 L120 315 L102 285 Z" fill="none" stroke="#d8a657" stroke-width="1.5" opacity=".7"/>
+          <!-- Bản lề -->
+          <rect x="10" y="60" width="14" height="40" rx="3" fill="#2a160a"/>
+          <rect x="10" y="180" width="14" height="40" rx="3" fill="#2a160a"/>
+          <rect x="10" y="300" width="14" height="40" rx="3" fill="#2a160a"/>
+          <!-- Tay nắm -->
+          <circle cx="196" cy="210" r="11" fill="#d8a657" stroke="#7a4a2a" stroke-width="2.5"/>
+          <circle cx="196" cy="210" r="4" fill="#7a4a2a"/>
+        </svg>
+      </div>
+      <!-- Phía sau cánh cửa (ánh sáng mở ra) -->
+      <div class="door-glow"></div>
+    </div>
+
+    <div class="door-info">
+      <span class="door-number">01 🏮</span>
+      <h3 class="door-title" data-i18n="door1_title">Những lớp học “0 đồng” đánh thức tình yêu Ca trù, Hát xẩm</h3>
+      <span class="door-enter">Bước vào →</span>
+      <!-- ===== 3 Ô ẢNH PNG DƯỚI NÚT BƯỚC VÀO (KHÔNG VIỀN) ===== -->
+<div class="door-png-row">
+  <div class="door-png-item">
+    <img src="catruanhanh.png" alt="" loading="lazy"
+         onerror="this.style.opacity='0';this.parentElement.classList.add('is-empty')">
+  </div>
+
+</div>
+    </div>
+  </div>
+  
+</section>
+<!-- ==================== HÀNH TRÌNH 1 ==================== -->
 <section class="container journey" id="ca-tru">
-  <div class="journey-panel reveal">
-    <span class="journey-badge" data-i18n="j1_badge"></span>
-    <h2 data-i18n-html="j1_title"></h2>
-    <p data-i18n-html="j1_p1"></p>
+  <div class="journey-panel">
+    <span class="journey-badge" data-i18n="j1_badge">✦ Journey 1</span>
+    <h2 data-i18n-html="j1_title">“Zero-cost” classes awakening love for Ca trù, Hát xẩm</h2>
+    <p data-i18n="j1_p1">The first stop is Bích Câu Ca trù Theatre, founded on 07/05/2018 by Meritorious Artists Vân Mai, Văn Trúc and Artisan Trần Kóong, preserving Ca trù through free classes.</p>
 
-    <!-- BỐ CỤC ẢNH 1: 3 ảnh ngang — ảnh lớn bên trái, 2 ảnh nhỏ xếp dọc bên phải -->
     <div class="photo-trio">
       <figure class="photo photo-main">
         <img src="ca-tru-2.jpg" alt="" loading="lazy">
-        <figcaption>[TIÊU ĐỀ]</figcaption>
+        <figcaption>[CAPTION]</figcaption>
       </figure>
       <div class="photo-stack">
-        <figure class="photo">
-          <img src="ca-tru-1.JPG" alt="" loading="lazy">
-          <figcaption>[TIÊU ĐỀ]</figcaption>
-        </figure>
-        <figure class="photo">
-          <img src="ca-tru-5.JPG" alt="" loading="lazy">
-          <figcaption>[TIÊU ĐỀ]</figcaption>
-        </figure>
+        <figure class="photo"><img src="ca-tru-5.JPG" alt="" loading="lazy"><figcaption>[CAPTION]</figcaption></figure>
+        <figure class="photo"><img src="ca-tru-1.JPG" alt="" loading="lazy"><figcaption>[CAPTION]</figcaption></figure>
       </div>
     </div>
 
-    <div class="quote"><span data-i18n="j1_q1"></span><cite data-i18n="j1_c1"></cite></div>
-    <p data-i18n-html="j1_p2"></p>
-
-    <!-- BỐ CỤC ẢNH 2: 2 ảnh vuông đối xứng, chú thích dưới -->
-    <div class="photo-duo">
-      <figure class="photo">
-        <img src="hat-xam-1.JPG" alt="" loading="lazy">
-        <figcaption>[TIÊU ĐỀ]</figcaption>
-      </figure>
-      <figure class="photo">
-        <img src="hat-xam-2.jpg" alt="" loading="lazy">
-        <figcaption>[TIÊU ĐỀ]</figcaption>
-      </figure>
+    <div class="quote">
+      <span data-i18n="j1_q1">“I have sung many Vietnamese folk genres — chèo, chầu văn, quan họ — all wonderful, but once I turned to ca trù it became my greatest love.”</span>
+      <cite data-i18n="j1_c1">– Meritorious Artist Vân Mai</cite>
     </div>
 
-    <div class="quote"><span data-i18n="j1_q2"></span><cite data-i18n="j1_c2"></cite></div>
-    <p data-i18n-html="j1_p3"></p>
+    <p data-i18n="j1_p2">Ca trù is difficult due to breath-holding, word-release and “nảy hạt”; yet Saturday afternoon classes are crowded, especially with young people. On blending folk with modern music, Meritorious Artist Vân Mai wishes to keep the soul of ca trù — sung with a real voice, phách and traditional instruments. Using a breathy voice in modern arrangements would lose its uniqueness.</p>
+
+    <div class="journey-video">
+      <video controls preload="metadata" playsinline style="width:100%;aspect-ratio:16/9;display:block;border:0;background:#1c0e05;">
+    <source src="ca trù.mp4" type="video/mp4">
+    </div>
+          <p class="video-caption" data-i18n="j1_vidcap">[VIDEO CAPTION]</p>
+
+    <p data-i18n="j1_p3">The next stop is Cultural House No. 6, Bồ Đề Ward (Hanoi). This is where Artisan Trần Kóong runs a small Hát xẩm class — a spiritual pastime where elders come to preserve traditional beauty in everyday life.</p>
+
+    <div class="photo-duo">
+      <figure class="photo"><img src="hat-xam-1.JPG" alt="" loading="lazy"><figcaption>[CAPTION]</figcaption></figure>
+      <figure class="photo"><img src="hat-xam-2.jpg" alt="" loading="lazy"><figcaption>[CAPTION]</figcaption></figure>
+    </div>
+
+    <div class="quote">
+      <span data-i18n="j1_q2">“The biggest difficulty is that heritage genres like ca trù, hát xẩm have no playground for those wishing to make a living… passion alone is not enough; everyone must first worry about food and money.”</span>
+      <cite data-i18n="j1_c2">– Artisan Trần Kóong</cite>
+    </div>
+
+    <p data-i18n="j1_p4">Moreover, few young people approach Hát xẩm due to different musical tastes and limited time, leaving the next generation of practitioners increasingly scarce. Many only realise their responsibility to preserve heritage once they are already old.</p>
+
+    <div class="journey-video">
+           <video controls preload="metadata" playsinline style="width:100%;aspect-ratio:16/9;display:block;border:0;background:#1c0e05;">
+    <source src="hát xẩm.mp4" type="video/mp4">
+    </div>
+        <p class="video-caption" data-i18n="j1_vidcap2">[VIDEO CAPTION]</p>
   </div>
 </section>
+<!-- ==================== DẢI ÂM NHẠC UỐN LƯỢN NGĂN CÁCH SECTION ==================== -->
+<div class="music-divider-wave" aria-hidden="true">
+  <svg class="mdw-svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="mdwWaveGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#442512"/>
+        <stop offset="50%" stop-color="#9a582b"/>
+        <stop offset="100%" stop-color="#442512"/>
+      </linearGradient>
+    </defs>
 
-<!-- ==================== HÀNH TRÌNH 2: ĐÀN NHỊ ==================== -->
-<section class="container journey" id="dan-nhi">
-  <div class="journey-panel reveal">
-    <span class="journey-badge" data-i18n="j2_badge"></span>
-    <h2 data-i18n-html="j2_title"></h2>
-    <p data-i18n-html="j2_p1"></p>
+    <!-- Dải nền uốn lượn -->
+    <path d="M 0 64 C 240 10, 420 110, 720 60 C 1020 10, 1200 110, 1440 56"
+          fill="none" stroke="url(#mdwWaveGrad)" stroke-width="44" stroke-linecap="round" opacity=".85"/>
+    <path d="M 0 64 C 240 10, 420 110, 720 60 C 1020 10, 1200 110, 1440 56"
+          fill="none" stroke="#f3b15a" stroke-width="2.5" opacity=".65"/>
 
-    <!-- BỐ CỤC ẢNH 3: 2 ảnh nằm cạnh nhau, tỉ lệ 3:2 -->
-    <div class="photo-duo">
-      <figure class="photo">
-        <img src="dan-nhi-1.jpg" alt="" loading="lazy">
-        <figcaption>[TIÊU ĐỀ]</figcaption>
-      </figure>
-      <figure class="photo">
-        <img src="dan-nhi-2.jpg" alt="" loading="lazy">
-        <figcaption>[TIÊU ĐỀ]</figcaption>
-      </figure>
-    </div>
+    <!-- 5 dòng kẻ uốn theo sóng -->
+    <g fill="none" stroke="#ffd98a" stroke-width="1.2" opacity=".45">
+      <path d="M 0 52 C 240 -2, 420 98, 720 48 C 1020 -2, 1200 98, 1440 44"/>
+      <path d="M 0 57 C 240 3, 420 103, 720 53 C 1020 3, 1200 103, 1440 49"/>
+      <path d="M 0 62 C 240 8, 420 108, 720 58 C 1020 8, 1200 108, 1440 54"/>
+      <path d="M 0 67 C 240 13, 420 113, 720 63 C 1020 13, 1200 113, 1440 59"/>
+      <path d="M 0 72 C 240 18, 420 118, 720 68 C 1020 18, 1200 118, 1440 64"/>
+    </g>
 
-    <p data-i18n-html="j2_p2"></p>
-
-    <!-- VẬT LIỆU CHÍNH -->
-    <!-- ==================== VẬT LIỆU CHÍNH — BẮT ĐẦU ==================== -->
-<section class="matx" id="matx">
-  <div class="matx-head">
-    <span class="matx-kicker" data-matx="kicker">Vật liệu chính</span>
-    <h3 data-matx="title">🧰 Sáu nhóm vật liệu làm nên cây đàn nhị</h3>
-    <p data-matx="intro">Rê chuột để xem tên — bấm vào để đọc mô tả chi tiết.</p>
-  </div>
-
-  <div class="matx-stage">
-
-    <!-- Đàn nhị giữa tâm -->
-    <div class="matx-center">
-      <svg viewBox="0 0 220 400" aria-label="Đàn nhị">
-        <defs>
-          <linearGradient id="mWood" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#8B5A34"/>
-            <stop offset=".5" stop-color="#6C3925"/>
-            <stop offset="1" stop-color="#492F1F"/>
-          </linearGradient>
-          <linearGradient id="mSkin" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#F2E3C8"/>
-            <stop offset="1" stop-color="#C9A87C"/>
-          </linearGradient>
-          <radialGradient id="mBody">
-            <stop offset="0" stop-color="#7A4A2A"/>
-            <stop offset="1" stop-color="#3E2617"/>
-          </radialGradient>
-        </defs>
-        <rect x="100" y="40" width="20" height="250" rx="9" fill="url(#mWood)"/>
-        <path d="M110 40 Q110 14 88 18 Q72 22 80 38 Z" fill="#8B5A34"/>
-        <rect x="82" y="52" width="34" height="8" rx="4" fill="#B4946B"/>
-        <circle cx="82" cy="56" r="6" fill="#D8A657"/>
-        <rect x="104" y="74" width="34" height="8" rx="4" fill="#B4946B"/>
-        <circle cx="138" cy="78" r="6" fill="#D8A657"/>
-        <ellipse cx="110" cy="300" rx="56" ry="62" fill="url(#mBody)" stroke="#2A1B11" stroke-width="3"/>
-        <ellipse cx="110" cy="282" rx="50" ry="46" fill="url(#mSkin)" stroke="#8B5A34" stroke-width="2"/>
-        <ellipse cx="110" cy="282" rx="32" ry="29" fill="none" stroke="#B4946B" stroke-width="1.2" opacity=".7"/>
-        <rect x="98" y="262" width="24" height="7" rx="3" fill="#492F1F"/>
-        <line x1="106" y1="88" x2="106" y2="262" stroke="#E9D5B4" stroke-width="1.8"/>
-        <line x1="114" y1="88" x2="114" y2="262" stroke="#E9D5B4" stroke-width="1.8"/>
-        <path d="M20 210 Q110 188 210 215" fill="none" stroke="#B4946B" stroke-width="4" stroke-linecap="round"/>
-        <line x1="22" y1="214" x2="208" y2="219" stroke="#F2E3C8" stroke-width="1.6"/>
-      </svg>
-      <span class="matx-center-label" data-matx="center_label">ĐÀN NHỊ HOÀN CHỈNH</span>
-    </div>
-
-    <!-- 6 vật liệu (vị trí đặt bằng CSS) -->
-    <button class="matx-item" data-id="1" aria-label="Bầu đàn">
-      <div class="matx-float">
-        <div class="matx-thumb">
-          <img src="images/mat-bau.jpg" alt="Bầu đàn"
-               onerror="this.style.display='none';this.parentElement.textContent='🪵'">
-        </div>
-        <span class="matx-name" data-matx="1">Bầu đàn</span>
-      </div>
-    </button>
-
-    <button class="matx-item" data-id="2" aria-label="Mặt bịt da">
-      <div class="matx-float">
-        <div class="matx-thumb">
-          <img src="images/mat-da.jpg" alt="Mặt bịt da"
-               onerror="this.style.display='none';this.parentElement.textContent='🐍'">
-        </div>
-        <span class="matx-name" data-matx="2">Mặt bịt da</span>
-      </div>
-    </button>
-
-    <button class="matx-item" data-id="3" aria-label="Dọc nhị">
-      <div class="matx-float">
-        <div class="matx-thumb">
-          <img src="images/mat-cannhi.jpg" alt="Dọc nhị"
-               onerror="this.style.display='none';this.parentElement.textContent='🪵'">
-        </div>
-        <span class="matx-name" data-matx="3">Dọc nhị</span>
-      </div>
-    </button>
-
-    <button class="matx-item" data-id="4" aria-label="Phụ kiện">
-      <div class="matx-float">
-        <div class="matx-thumb">
-          <img src="images/mat-phukien.jpg" alt="Phụ kiện"
-               onerror="this.style.display='none';this.parentElement.textContent='⚙️'">
-        </div>
-        <span class="matx-name" data-matx="4">Phụ kiện</span>
-      </div>
-    </button>
-
-    <button class="matx-item" data-id="5" aria-label="Cung vĩ">
-      <div class="matx-float">
-        <div class="matx-thumb">
-          <img src="images/mat-cungvi.jpg" alt="Cung vĩ"
-               onerror="this.style.display='none';this.parentElement.textContent='🏹'">
-        </div>
-        <span class="matx-name" data-matx="5">Cung vĩ</span>
-      </div>
-    </button>
-
-    <button class="matx-item" data-id="6" aria-label="Nhựa thông">
-      <div class="matx-float">
-        <div class="matx-thumb">
-          <img src="images/mat-nhuathong.jpg" alt="Nhựa thông"
-               onerror="this.style.display='none';this.parentElement.textContent='🟡'">
-        </div>
-        <span class="matx-name" data-matx="6">Nhựa thông</span>
-      </div>
-    </button>
-
-    <!-- Thẻ chi tiết -->
-    <div class="matx-detail" id="matxDetail">
-      <button class="matx-close" id="matxClose" aria-label="Đóng">✕</button>
-      <div class="matx-detail-thumb" id="matxDetailThumb"></div>
-      <div class="matx-detail-body">
-        <h4 id="matxDetailTitle"></h4>
-        <p id="matxDetailDesc"></p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Nút chọn cho mobile -->
-  <div class="matx-chips">
-    <button class="matx-chip" data-id="1" data-matx="1">Bầu đàn</button>
-    <button class="matx-chip" data-id="2" data-matx="2">Mặt bịt da</button>
-    <button class="matx-chip" data-id="3" data-matx="3">Dọc nhị</button>
-    <button class="matx-chip" data-id="4" data-matx="4">Phụ kiện</button>
-    <button class="matx-chip" data-id="5" data-matx="5">Cung vĩ</button>
-    <button class="matx-chip" data-id="6" data-matx="6">Nhựa thông</button>
-  </div>
-</section>
-<!-- ==================== VẬT LIỆU CHÍNH — HẾT ==================== -->
-
-    <!-- ====================================================
-         GAME 1: TỰ TAY LÀM CÂY ĐÀN NHỊ (style mới như ảnh bạn gửi)
-         ==================================================== -->
-    <div class="craft-game" id="craftGame">
-      <h3 class="cg-title" data-i18n="cg_title"></h3>
-      <div class="cg-tabs" id="cgTabs"></div>
-
-      <div class="cg-body">
-        <!-- BÊN TRÁI: khung hình đàn -->
-        <div class="cg-canvas">
-          <div class="cg-svg-wrap" id="cgSvgWrap">
-            <!-- Đàn nhị sẽ được render động bởi JS -->
-          </div>
-          <div class="cg-progress"><i id="cgProg"></i></div>
-        </div>
-
-        <!-- BÊN PHẢI: điều khiển bước -->
-        <div class="cg-controls">
-          <h4 class="cg-step-title" id="cgStepTitle"></h4>
-          <div class="cg-options" id="cgOptions"></div>
-          <div class="cg-action-row">
-            <button class="cg-btn-action" id="cgActionBtn"></button>
-          </div>
-          <p class="cg-hint" id="cgHint"></p>
-          <button class="cg-next" id="cgNext" disabled>
-            <span data-i18n="cg_next">Bước tiếp →</span>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- BỘ SƯU TẬP ẢNH TỪNG BƯỚC (tương tác click xem ảnh) -->
-    <div class="step-gallery">
-      <h3 class="sg-title" data-i18n="sg_title"></h3>
-      <div class="sg-steps" id="sgSteps"></div>
-      <div class="sg-viewer">
-        <button class="sg-nav sg-prev" id="sgPrev">‹</button>
-        <div class="sg-images" id="sgImages"></div>
-        <button class="sg-nav sg-next" id="sgNext">›</button>
-      </div>
-      <p class="sg-counter" id="sgCounter"></p>
-    </div>
-
-    <!-- LƯU Ý -->
-    <div class="craft-note">
-      <strong data-i18n="note_title"></strong>
-      <ul>
-        <li data-i18n="note_1"></li>
-        <li data-i18n="note_2"></li>
-      </ul>
-    </div>
-
-    <!-- ====================================================
-         GAME 2: GIẢ LẬP CHƠI ĐÀN NHỊ
-         ==================================================== -->
-    <div class="sim-wrap">
-      <h3 data-i18n="game2_title"></h3>
-      <p class="sub" data-i18n="game2_sub"></p>
-      <div class="sim-nhi" id="simNhi">
-        <svg viewBox="0 0 300 380" width="100%">
+    <!-- Các nốt nhạc bay dọc theo sóng -->
+    <g class="mdw-notes" fill="#ffd98a" font-family="'Playfair Display', serif" font-weight="700">
+      <text x="140" y="46" font-size="26">♪</text>
+      <text x="360" y="88" font-size="22">♫</text>
+      <text x="560" y="46" font-size="28">♪</text>
+      <text x="760" y="52" font-size="24">♩</text>
+      <text x="980" y="86" font-size="26">♫</text>
+      <text x="1180" y="46" font-size="24">♪</text>
+      <text x="1340" y="68" font-size="28">♬</text>
+    </g>
+  </svg>
+</div>
+</section><!-- ==================== CÁNH CỬA 2 ==================== -->
+<section class="door-intro" data-door="2">
+  <div class="door-stage">
+    <div class="door-frame" onclick="openJourneyDoor(this, 2)">
+      <div class="door-leaf">
+        <!-- Dùng lại SVG cửa, đổi id gradient cho khác biệt chút -->
+        <svg viewBox="0 0 240 420" class="door-svg" aria-hidden="true">
           <defs>
-            <linearGradient id="woodG2" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#8B5A34"/><stop offset=".5" stop-color="#6C3925"/>
-              <stop offset="1" stop-color="#492F1F"/>
+            <linearGradient id="wood2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#7c4d2a"/>
+              <stop offset=".5" stop-color="#5c3319"/>
+              <stop offset="1" stop-color="#3f210f"/>
             </linearGradient>
-            <radialGradient id="bodyG2">
-              <stop offset="0" stop-color="#7A4A2A"/><stop offset="1" stop-color="#3E2617"/>
-            </radialGradient>
+            <linearGradient id="panel2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#6a3f22"/><stop offset="1" stop-color="#4b2914"/>
+            </linearGradient>
           </defs>
-          <rect x="140" y="40" width="20" height="230" rx="9" fill="url(#woodG2)"/>
-          <path d="M150 40 Q150 14 128 18 Q112 22 120 38 Z" fill="#8B5A34"/>
-          <rect x="122" y="52" width="34" height="8" rx="4" fill="#B4946B"/>
-          <circle cx="122" cy="56" r="6" fill="#D8A657"/>
-          <rect x="144" y="74" width="34" height="8" rx="4" fill="#B4946B"/>
-          <circle cx="178" cy="78" r="6" fill="#D8A657"/>
-          <ellipse cx="150" cy="285" rx="52" ry="58" fill="url(#bodyG2)" stroke="#2A1B11" stroke-width="3"/>
-          <ellipse cx="150" cy="270" rx="46" ry="42" fill="#E4CFAF" stroke="#8B5A34" stroke-width="2"/>
-          <rect x="138" y="252" width="24" height="7" rx="3" fill="#492F1F"/>
-          <line x1="146" y1="86" x2="146" y2="252" stroke="#E9D5B4" stroke-width="1.6"/>
-          <line x1="154" y1="86" x2="154" y2="252" stroke="#E9D5B4" stroke-width="1.6"/>
-          <path d="M60 200 Q150 178 250 205" fill="none" stroke="#B4946B" stroke-width="4" stroke-linecap="round"/>
-          <line x1="62" y1="204" x2="248" y2="209" stroke="#F2E3C8" stroke-width="1.6"/>
+          <rect x="6" y="6" width="228" height="408" rx="8" fill="#2f190c"/>
+          <rect x="18" y="18" width="204" height="384" rx="4" fill="url(#wood2)" stroke="#241208" stroke-width="3"/>
+          <g stroke="#331c0e" stroke-width="1" opacity=".35">
+            <line x1="45" y1="20" x2="45" y2="400"/><line x1="80" y1="20" x2="80" y2="400"/>
+            <line x1="115" y1="20" x2="115" y2="400"/><line x1="150" y1="20" x2="150" y2="400"/>
+            <line x1="185" y1="20" x2="185" y2="400"/>
+          </g>
+          <rect x="40" y="42" width="160" height="130" rx="4" fill="url(#panel2)" stroke="#241208" stroke-width="2"/>
+          <rect x="52" y="54" width="136" height="106" rx="3" fill="none" stroke="#c89a64" stroke-width="1.2" opacity=".55"/>
+          <rect x="40" y="200" width="160" height="170" rx="4" fill="url(#panel2)" stroke="#241208" stroke-width="2"/>
+          <rect x="52" y="212" width="136" height="146" rx="3" fill="none" stroke="#c89a64" stroke-width="1.2" opacity=".55"/>
+          <circle cx="120" cy="107" r="26" fill="none" stroke="#e0b060" stroke-width="1.6" opacity=".7"/>
+          <circle cx="120" cy="107" r="12" fill="#e0b060" opacity=".45"/>
+          <circle cx="120" cy="285" r="34" fill="none" stroke="#e0b060" stroke-width="1.6" opacity=".7"/>
+          <path d="M120 255 L138 285 L120 315 L102 285 Z" fill="none" stroke="#e0b060" stroke-width="1.5" opacity=".65"/>
+          <rect x="10" y="60" width="14" height="40" rx="3" fill="#241208"/>
+          <rect x="10" y="180" width="14" height="40" rx="3" fill="#241208"/>
+          <rect x="10" y="300" width="14" height="40" rx="3" fill="#241208"/>
+          <circle cx="196" cy="210" r="11" fill="#e0b060" stroke="#5c3319" stroke-width="2.5"/>
+          <circle cx="196" cy="210" r="4" fill="#5c3319"/>
         </svg>
       </div>
-      <div class="sim-strings">
-        <button class="str-btn" data-string="0"><span data-i18n="game2_s1"></span> <small data-i18n="game2_s1n"></small></button>
-        <button class="str-btn" data-string="1"><span data-i18n="game2_s2"></span> <small data-i18n="game2_s2n"></small></button>
-      </div>
-      <p class="sim-keys" data-i18n-html="game2_keys"></p>
-      <div class="wave" id="wave"></div>
+      <div class="door-glow"></div>
+    </div>
+    <div class="door-info">
+      <span class="door-number">02 🎻</span>
+      <h3 class="door-title" data-i18n="door2_title">Chuyện nghề chế tác đàn nhị</h3>
+      <span class="door-enter">Bước vào →</span>
+      <!-- ===== 3 Ô ẢNH PNG DƯỚI NÚT BƯỚC VÀO (KHÔNG VIỀN) ===== -->
+<div class="door-png-row">
+  <div class="door-png-item">
+    <img src="dan-nhi-2.jpg" alt="" loading="lazy"
+         onerror="this.style.opacity='0';this.parentElement.classList.add('is-empty')">
+  </div>
+  </div>
+</div>
     </div>
   </div>
 </section>
+<!-- ==================== HÀNH TRÌNH 2 (GỒM LUÔN 6 BƯỚC SO LE CÓ ÂM THANH) ==================== -->
+<section class="container journey" id="dan-nhi">
+  <div class="journey-panel">
+    <span class="journey-badge" data-i18n="j2_badge">✦ Journey 2</span>
+    <h2 data-i18n-html="j2_title">The craft of making đàn nhị</h2>
+    <p data-i18n="j2_p1">To make Hát xẩm singing more poignant, the plaintive đàn nhị is indispensable. Yet hand-making đàn nhị faces a harsh reality: the instrument is not widely used, and artisans are increasingly few.</p>
 
-<!-- ==================== HÀNH TRÌNH 3: ĐÀN TRANH ==================== -->
+    <div class="journey-video">
+       <video controls preload="metadata" playsinline style="width:100%;aspect-ratio:16/9;display:block;border:0;background:#1c0e05;">
+    <source src="đàn nhị.mp4" type="video/mp4">
+    </div>
+      <p class="video-caption" data-i18n="j2_vidcap">[VIDEO CAPTION]</p>
+
+    <p data-i18n="j2_p2">Amid difficulties in output and a picky audience, some craftsmen still choose the craft as fate. We visited Chàng Sơn Village, Thạch Thất, Hanoi — where Đỗ Trường Giang, 23, makes đàn nhị. Stepping into his living room, we saw đàn nhị hung on the walls under signs reading “Mộc nhị cầm” and “Đàn nhị Việt”.</p>
+
+    <!-- ====== 6 BƯỚC CHẾ TÁC SO LE ====== -->
+    <div class="craft-steps">
+      <div class="section-head">
+        <span class="section-kicker" data-i18n="steps_kicker">Crafting Steps</span>
+        <h2 class="section-title" data-i18n-html="steps_title">Six steps to <em>craft a đàn nhị</em></h2>
+      </div>
+
+      <!-- BƯỚC 1 -->
+      <div class="cs-step">
+        <div class="cs-side">
+          <h3 data-i18n="s1_t">Step 1: Making the neck</h3>
+          <p data-i18n="s1_p">Carve and smooth the neck, shaping the head to the customer's request. Drill tapered peg holes so the pegs grip tightly and do not slip when tuning.</p>
+          <div class="sg-grid sg-2">
+            <figure class="photo"><img src="buoc1-1.jpg" alt="" loading="lazy"></figure>
+            <figure class="photo"><img src="buoc1-2.jpg" alt="" loading="lazy"></figure>
+            <figure class="photo"><img src="buoc1-3.jpg" alt="" loading="lazy"></figure>
+            <figure class="photo"><img src="buoc1-4.jpg" alt="" loading="lazy"></figure>
+          </div>
+        </div>
+        <div class="cs-game">
+          <div class="cg-card" data-step="1">
+            <h4 data-i18n="cg_step1_t">Step 1: Making the neck</h4>
+            <p class="cg-hint" data-i18n="cg_step1_hint">Choose the head style, then hold and rub over the neck to smooth it.</p>
+            <div class="cg-options" data-i18n-options="cg_step1_opt1,cg_step1_opt2,cg_step1_opt3,cg_step1_opt4"></div>
+            <div class="cg-canvas">
+              <div class="cg-svg-wrap"></div>
+              <div class="cg-progress"><i></i></div>
+              <div class="cg-progress-label"></div>
+            </div>
+            <button class="cg-btn-action" data-i18n="cg_step1_action"></button>
+            <p class="cg-done" data-i18n="cg_step1_done">✅ The neck is smooth and carved to your chosen head shape!</p>
+            <button class="cg-reset">↺</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BƯỚC 2 -->
+      <div class="cs-step cs-reverse">
+        <div class="cs-side">
+          <h3 data-i18n="s2_t">Step 2: Shaping the resonator &amp; covering the skin</h3>
+          <p data-i18n="s2_p">Hollow out the resonator, sand the body and mouth smooth. Cover the skin over the resonator face and fix the edges evenly with lacquer or glue for uniform tension (tension determines resonance and timbre).</p>
+          <div class="sg-grid sg-3">
+            <figure class="photo"><img src="buoc2-1.jpg"" loading="lazy"></figure>
+            <figure class="photo"><img src="buoc2-2.jpg" alt="" loading="lazy"></figure>
+            <figure class="photo"><img src="buoc2-3.jpg" alt="" loading="lazy"></figure>
+          </div>
+        </div>
+        <div class="cs-game">
+          <div class="cg-card" data-step="2">
+
+            <h4 data-i18n="cg_step2_t">Step 2: Resonator &amp; skin</h4>
+            <p class="cg-hint" data-i18n="cg_step2_hint">Choose the wood, then tap 6 times on the skin to stretch it.</p>
+            <div class="cg-options" data-i18n-options="cg_step2_opt1,cg_step2_opt2,cg_step2_opt3"></div>
+            <div class="cg-canvas">
+              <div class="cg-svg-wrap"></div>
+              <div class="cg-progress"><i></i></div>
+              <div class="cg-progress-label"></div>
+            </div>
+            <button class="cg-btn-action" data-i18n="cg_step2_action"></button>
+            <p class="cg-done" data-i18n="cg_step2_done">✅ The resonator is evenly skinned — determining resonance and timbre.</p>
+            <button class="cg-reset">↺</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BƯỚC 3 -->
+      <div class="cs-step">
+        <div class="cs-side">
+          <h3 data-i18n="s3_t">Step 3: Assembling the body</h3>
+          <p data-i18n="s3_p">Insert the neck through the resonator along its axis; attach two tuning pegs to the head.</p>
+          <div class="sg-grid sg-2">
+            <figure class="photo"><img src="buoc3-1.jpg" alt="" loading="lazy"></figure>
+            <figure class="photo"><img src="buoc3-2.jpg" alt="" loading="lazy"></figure>
+          </div>
+        </div>
+        <div class="cs-game">
+          <div class="cg-card" data-step="3">
+
+            <h4 data-i18n="cg_step3_t">Step 3: Assemble the body</h4>
+            <p class="cg-hint" data-i18n="cg_step3_hint">Tap 3 times on the body to fit the neck and pegs.</p>
+            <div class="cg-options" data-i18n-options=""></div>
+            <div class="cg-canvas">
+              <div class="cg-svg-wrap"></div>
+              <div class="cg-progress"><i></i></div>
+              <div class="cg-progress-label"></div>
+            </div>
+            <button class="cg-btn-action" data-i18n="cg_step3_action"></button>
+            <p class="cg-done" data-i18n="cg_step3_done">✅ Body assembled — neck and resonator firmly joined.</p>
+            <button class="cg-reset">↺</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BƯỚC 4 -->
+      <div class="cs-step cs-reverse">
+        <div class="cs-side">
+          <h3 data-i18n="s4_t">Step 4: Fitting the bridge and string notch</h3>
+          <p data-i18n="s4_p">Place the bridge on the skin and set the notch/peg near the tuning pegs to keep proper string spacing.</p>
+          <div class="sg-grid sg-2">
+            <figure class="photo"><img src="buoc4-1.jpg" alt="" loading="lazy"><figcaption>[CAPTION]</figcaption></figure>
+            <figure class="photo"><img src="buoc4-2.jpg" alt="" loading="lazy"><figcaption>[CAPTION]</figcaption></figure>
+          </div>
+        </div>
+        <div class="cs-game">
+          <div class="cg-card" data-step="4">
+
+            <h4 data-i18n="cg_step4_t">Step 4: Bridge &amp; notch</h4>
+            <p class="cg-hint" data-i18n="cg_step4_hint">Tap 2 times on the skin to fix the bridge.</p>
+            <div class="cg-options" data-i18n-options=""></div>
+            <div class="cg-canvas">
+              <div class="cg-svg-wrap"></div>
+              <div class="cg-progress"><i></i></div>
+              <div class="cg-progress-label"></div>
+            </div>
+            <button class="cg-btn-action" data-i18n="cg_step4_action"></button>
+            <p class="cg-done" data-i18n="cg_step4_done">✅ Bridge and notch are in position.</p>
+            <button class="cg-reset">↺</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BƯỚC 5 -->
+      <div class="cs-step">
+        <div class="cs-side">
+          <h3 data-i18n="s5_t">Step 5: Stringing and tuning</h3>
+          <p data-i18n="s5_p">Bind two strings from the pegs down to the bridge, turn the pegs to tune and check the stability of the skin.</p>
+          <div class="sg-grid sg-2">
+            <figure class="photo"><img src="buoc5-1.jpg" alt="" loading="lazy"></figure>
+            <figure class="photo"><img src="buoc5-2.png" alt="" loading="lazy"></figure>
+          </div>
+        </div>
+        <div class="cs-game">
+          <div class="cg-card" data-step="5">
+
+            <h4 data-i18n="cg_step5_t">Step 5: Stringing &amp; tuning</h4>
+            <p class="cg-hint" data-i18n="cg_step5_hint">Click each string one by one (inner, then outer) to fit and tighten.</p>
+            <div class="cg-options" data-i18n-options=""></div>
+            <div class="cg-canvas">
+              <div class="cg-svg-wrap"></div>
+              <div class="cg-progress"><i></i></div>
+              <div class="cg-progress-label"></div>
+            </div>
+            <button class="cg-btn-action" data-i18n="cg_step5_action"></button>
+            <p class="cg-done" data-i18n="cg_step5_done">✅ Strings are taut — check the skin's stability.</p>
+            <button class="cg-reset">↺</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BƯỚC 6 -->
+      <div class="cs-step cs-reverse">
+        <div class="cs-side">
+          <h3 data-i18n="s6_t">Step 6: Making the bow and finishing</h3>
+          <p data-i18n="s6_p">Shape the bow, stretch the bow hair, apply rosin for friction; check the smoothness of the pegs and the clarity of the tone.</p>
+          <div class="sg-grid sg-3">
+            <figure class="photo"><img src="buoc6-1.png" alt="" loading="lazy"></figure>
+            <figure class="photo"><img src="dan-nhi-1.jpg" alt="" loading="lazy"></figure>
+          </div>
+        </div>
+        <div class="cs-game">
+          <div class="cg-card" data-step="6">
+
+            <h4 data-i18n="cg_step6_t">Step 6: Bow &amp; finishing</h4>
+            <p class="cg-hint" data-i18n="cg_step6_hint">Rub the bow back and forth 4 times to apply rosin.</p>
+            <div class="cg-options" data-i18n-options=""></div>
+            <div class="cg-canvas">
+              <div class="cg-svg-wrap"></div>
+              <div class="cg-progress"><i></i></div>
+              <div class="cg-progress-label"></div>
+            </div>
+            <button class="cg-btn-action" data-i18n="cg_step6_action"></button>
+            <p class="cg-done" data-i18n="cg_step6_done">🎉 Your đàn nhị is complete!</p>
+            <button class="cg-reset">↺</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LƯU Ý -->
+      <div class="craft-note">
+        <strong data-i18n="note_title">⚠️ Crafting notes:</strong>
+        <ul>
+          <li data-i18n="note_1">Typically made from hard wood such as “trắc”; over-drying causes cracking.</li>
+          <li data-i18n="note_2">Do not cover the resonator too early — if the wood is not yet dry enough, it will shrink later, slackening the skin and hurting sound quality.</li>
+        </ul>
+      </div>
+    </div>
+    <!-- ====== HẾT 6 BƯỚC ====== -->
+
+  </div>
+</section>
+<!-- ==================== DẢI ÂM NHẠC UỐN LƯỢN NGĂN CÁCH SECTION ==================== -->
+<div class="music-divider-wave" aria-hidden="true">
+  <svg class="mdw-svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="mdwWaveGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#442512"/>
+        <stop offset="50%" stop-color="#9a582b"/>
+        <stop offset="100%" stop-color="#442512"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Dải nền uốn lượn -->
+    <path d="M 0 64 C 240 10, 420 110, 720 60 C 1020 10, 1200 110, 1440 56"
+          fill="none" stroke="url(#mdwWaveGrad)" stroke-width="44" stroke-linecap="round" opacity=".85"/>
+    <path d="M 0 64 C 240 10, 420 110, 720 60 C 1020 10, 1200 110, 1440 56"
+          fill="none" stroke="#f3b15a" stroke-width="2.5" opacity=".65"/>
+
+    <!-- 5 dòng kẻ uốn theo sóng -->
+    <g fill="none" stroke="#ffd98a" stroke-width="1.2" opacity=".45">
+      <path d="M 0 52 C 240 -2, 420 98, 720 48 C 1020 -2, 1200 98, 1440 44"/>
+      <path d="M 0 57 C 240 3, 420 103, 720 53 C 1020 3, 1200 103, 1440 49"/>
+      <path d="M 0 62 C 240 8, 420 108, 720 58 C 1020 8, 1200 108, 1440 54"/>
+      <path d="M 0 67 C 240 13, 420 113, 720 63 C 1020 13, 1200 113, 1440 59"/>
+      <path d="M 0 72 C 240 18, 420 118, 720 68 C 1020 18, 1200 118, 1440 64"/>
+    </g>
+
+    <!-- Các nốt nhạc bay dọc theo sóng -->
+    <g class="mdw-notes" fill="#ffd98a" font-family="'Playfair Display', serif" font-weight="700">
+      <text x="140" y="46" font-size="26">♪</text>
+      <text x="360" y="88" font-size="22">♫</text>
+      <text x="560" y="46" font-size="28">♪</text>
+      <text x="760" y="52" font-size="24">♩</text>
+      <text x="980" y="86" font-size="26">♫</text>
+      <text x="1180" y="46" font-size="24">♪</text>
+      <text x="1340" y="68" font-size="28">♬</text>
+    </g>
+  </svg>
+</div>
+<!-- ==================== CÁNH CỬA 3 ==================== -->
+<section class="door-intro" data-door="3">
+  <div class="door-stage">
+    <div class="door-frame" onclick="openJourneyDoor(this, 3)">
+      <div class="door-leaf">
+        <svg viewBox="0 0 240 420" class="door-svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="wood3" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#6f4224"/>
+              <stop offset=".5" stop-color="#512c17"/>
+              <stop offset="1" stop-color="#381d0d"/>
+            </linearGradient>
+            <linearGradient id="panel3" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#5e371c"/><stop offset="1" stop-color="#422311"/>
+            </linearGradient>
+          </defs>
+          <rect x="6" y="6" width="228" height="408" rx="8" fill="#28150a"/>
+          <rect x="18" y="18" width="204" height="384" rx="4" fill="url(#wood3)" stroke="#1e0f06" stroke-width="3"/>
+          <g stroke="#2c170b" stroke-width="1" opacity=".35">
+            <line x1="45" y1="20" x2="45" y2="400"/><line x1="80" y1="20" x2="80" y2="400"/>
+            <line x1="115" y1="20" x2="115" y2="400"/><line x1="150" y1="20" x2="150" y2="400"/>
+            <line x1="185" y1="20" x2="185" y2="400"/>
+          </g>
+          <rect x="40" y="42" width="160" height="130" rx="4" fill="url(#panel3)" stroke="#1e0f06" stroke-width="2"/>
+          <rect x="52" y="54" width="136" height="106" rx="3" fill="none" stroke="#b98b56" stroke-width="1.2" opacity=".5"/>
+          <rect x="40" y="200" width="160" height="170" rx="4" fill="url(#panel3)" stroke="#1e0f06" stroke-width="2"/>
+          <rect x="52" y="212" width="136" height="146" rx="3" fill="none" stroke="#b98b56" stroke-width="1.2" opacity=".5"/>
+          <circle cx="120" cy="107" r="26" fill="none" stroke="#d8a657" stroke-width="1.6" opacity=".7"/>
+          <circle cx="120" cy="107" r="12" fill="#d8a657" opacity=".4"/>
+          <circle cx="120" cy="285" r="34" fill="none" stroke="#d8a657" stroke-width="1.6" opacity=".7"/>
+          <path d="M120 255 L138 285 L120 315 L102 285 Z" fill="none" stroke="#d8a657" stroke-width="1.5" opacity=".65"/>
+          <rect x="10" y="60" width="14" height="40" rx="3" fill="#1e0f06"/>
+          <rect x="10" y="180" width="14" height="40" rx="3" fill="#1e0f06"/>
+          <rect x="10" y="300" width="14" height="40" rx="3" fill="#1e0f06"/>
+          <circle cx="196" cy="210" r="11" fill="#d8a657" stroke="#512c17" stroke-width="2.5"/>
+          <circle cx="196" cy="210" r="4" fill="#512c17"/>
+        </svg>
+      </div>
+      <div class="door-glow"></div>
+    </div>
+    <div class="door-info">
+      <span class="door-number">03 🎼</span>
+      <h3 class="door-title"data-i18n="door3_title">Cô gái trẻ và mối duyên lành với cây đàn tranh 17 dây</h3>
+      <span class="door-enter">Bước vào →</span>
+      <!-- ===== 3 Ô ẢNH PNG DƯỚI NÚT BƯỚC VÀO (KHÔNG VIỀN) ===== -->
+<div class="door-png-row">
+  <div class="door-png-item">
+    <img src="dantranhanhanhanh.png" alt="" loading="lazy"
+         onerror="this.style.opacity='0';this.parentElement.classList.add('is-empty')">
+  </div>
+  </div>
+</div>
+    </div>
+  </div>
+</section>
+<!-- ==================== HÀNH TRÌNH 3 ==================== -->
 <section class="container journey" id="dan-tranh">
-  <div class="journey-panel reveal">
-    <span class="journey-badge" data-i18n="j3_badge"></span>
-    <h2 data-i18n-html="j3_title"></h2>
-    <p data-i18n-html="j3_p1"></p>
+  <div class="journey-panel">
+    <span class="journey-badge" data-i18n="j3_badge">✦ Journey 3</span>
+    <h2 data-i18n-html="j3_title">A young girl and her fateful bond with the 17-string đàn tranh</h2>
+    <p data-i18n="j3_p1">Leaving the wood-scented workshop, the journey continues with the image of a talented young person. We met Đào Thị Thanh Huyền, a first-year student with the clear sound of the đàn tranh.</p>
 
-    <!-- BỐ CỤC ẢNH 4: ảnh lớn bên trên, 2 ảnh nhỏ bên dưới -->
-    <div class="photo-feature">
-      <figure class="photo photo-wide">
-        <img src="dantranh-3.jpg" alt="" loading="lazy">
-        <figcaption>[TIÊU ĐỀ]</figcaption>
-      </figure>
-      <div class="photo-row">
-        <figure class="photo">
-          <img src="dantranh-1.jpg" alt="" loading="lazy">
-          <figcaption>[TIÊU ĐỀ]</figcaption>
-        </figure>
-        <figure class="photo">
-          <img src="dantranh-2.jpg" alt="" loading="lazy">
-          <figcaption>[TIÊU ĐỀ]</figcaption>
-        </figure>
-      </div>
+    <div class="journey-video">
+      <video controls preload="metadata" playsinline style="width:100%;aspect-ratio:16/9;display:block;border:0;background:#1c0e05;">
+    <source src="đàn tranh.mp4" type="video/mp4">
+    </div>
+      <p class="video-caption" data-i18n="j3_vidcap">[VIDEO CAPTION]</p>
+    <p data-i18n="j3_p2">While peers chose piano, guitar or violin, she has devoted herself to folk instruments since 2024. It began when she heard folk melodies played on TV,</p>
+
+    <div class="photo-duo">
+      <figure class="photo"><img src="dantranh-1.jpg" alt="" loading="lazy"><figcaption>[CAPTION]</figcaption></figure>
+      <figure class="photo"><img src="dantranh-2.jpg" alt="" loading="lazy"><figcaption>[CAPTION]</figcaption></figure>
     </div>
 
-    <p data-i18n-html="j3_p2"></p>
-    <div class="quote"><span data-i18n="j3_q1"></span><cite data-i18n="j3_c1"></cite></div>
-    <p data-i18n-html="j3_p3"></p>
-
-    <!-- ====================================================
-         GAME 3: GIẢ LẬP CHƠI ĐÀN TRANH
-         ==================================================== -->
-    <div class="sim-wrap tranh-sim">
-      <h3 data-i18n="game3_title"></h3>
-      <p class="sub" data-i18n="game3_sub"></p>
-      <div class="tranh-board" id="tranhBoard">
-        <!-- 17 dây đàn tranh sẽ được render động -->
-      </div>
-      <p class="sim-keys" data-i18n-html="game3_keys"></p>
-      <div class="wave" id="wave3"></div>
+    <div class="quote">
+      <span data-i18n="j3_q1">“Đàn tranh has many strings and a very clear sound. I feel it is very solemn when used in Huế court music.”</span>
+      <cite data-i18n="j3_c1">– Đào Thị Thanh Huyền</cite>
     </div>
+
+    <p data-i18n="j3_p3">Đàn tranh is easy for beginners because it has 17 strings, one note each — unlike a 6-string guitar needing fretting. On many young people trying folk instruments and then leaving, Huyền sees it as positive: they still partly help spread folk instruments to more people.</p>
   </div>
 </section>
+<!-- ==================== DẢI ÂM NHẠC UỐN LƯỢN NGĂN CÁCH SECTION ==================== -->
+<div class="music-divider-wave" aria-hidden="true">
+  <svg class="mdw-svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="mdwWaveGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#442512"/>
+        <stop offset="50%" stop-color="#9a582b"/>
+        <stop offset="100%" stop-color="#442512"/>
+      </linearGradient>
+    </defs>
 
-<!-- ==================== HÀNH TRÌNH 4: THỜI ĐẠI MỚI ==================== -->
+    <!-- Dải nền uốn lượn -->
+    <path d="M 0 64 C 240 10, 420 110, 720 60 C 1020 10, 1200 110, 1440 56"
+          fill="none" stroke="url(#mdwWaveGrad)" stroke-width="44" stroke-linecap="round" opacity=".85"/>
+    <path d="M 0 64 C 240 10, 420 110, 720 60 C 1020 10, 1200 110, 1440 56"
+          fill="none" stroke="#f3b15a" stroke-width="2.5" opacity=".65"/>
+
+    <!-- 5 dòng kẻ uốn theo sóng -->
+    <g fill="none" stroke="#ffd98a" stroke-width="1.2" opacity=".45">
+      <path d="M 0 52 C 240 -2, 420 98, 720 48 C 1020 -2, 1200 98, 1440 44"/>
+      <path d="M 0 57 C 240 3, 420 103, 720 53 C 1020 3, 1200 103, 1440 49"/>
+      <path d="M 0 62 C 240 8, 420 108, 720 58 C 1020 8, 1200 108, 1440 54"/>
+      <path d="M 0 67 C 240 13, 420 113, 720 63 C 1020 13, 1200 113, 1440 59"/>
+      <path d="M 0 72 C 240 18, 420 118, 720 68 C 1020 18, 1200 118, 1440 64"/>
+    </g>
+
+    <!-- Các nốt nhạc bay dọc theo sóng -->
+    <g class="mdw-notes" fill="#ffd98a" font-family="'Playfair Display', serif" font-weight="700">
+      <text x="140" y="46" font-size="26">♪</text>
+      <text x="360" y="88" font-size="22">♫</text>
+      <text x="560" y="46" font-size="28">♪</text>
+      <text x="760" y="52" font-size="24">♩</text>
+      <text x="980" y="86" font-size="26">♫</text>
+      <text x="1180" y="46" font-size="24">♪</text>
+      <text x="1340" y="68" font-size="28">♬</text>
+    </g>
+  </svg>
+</div>
+<!-- ==================== CÁNH CỬA 4 ==================== -->
+<section class="door-intro" data-door="4">
+  <div class="door-stage">
+    <div class="door-frame" onclick="openJourneyDoor(this, 4)">
+      <div class="door-leaf">
+        <svg viewBox="0 0 240 420" class="door-svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="wood4" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#84502b"/>
+              <stop offset=".5" stop-color="#633820"/>
+              <stop offset="1" stop-color="#432313"/>
+            </linearGradient>
+            <linearGradient id="panel4" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#704326"/><stop offset="1" stop-color="#4d2a15"/>
+            </linearGradient>
+          </defs>
+          <rect x="6" y="6" width="228" height="408" rx="8" fill="#321a0d"/>
+          <rect x="18" y="18" width="204" height="384" rx="4" fill="url(#wood4)" stroke="#251107" stroke-width="3"/>
+          <g stroke="#381d0e" stroke-width="1" opacity=".35">
+            <line x1="45" y1="20" x2="45" y2="400"/><line x1="80" y1="20" x2="80" y2="400"/>
+            <line x1="115" y1="20" x2="115" y2="400"/><line x1="150" y1="20" x2="150" y2="400"/>
+            <line x1="185" y1="20" x2="185" y2="400"/>
+          </g>
+          <rect x="40" y="42" width="160" height="130" rx="4" fill="url(#panel4)" stroke="#251107" stroke-width="2"/>
+          <rect x="52" y="54" width="136" height="106" rx="3" fill="none" stroke="#caa06a" stroke-width="1.2" opacity=".55"/>
+          <rect x="40" y="200" width="160" height="170" rx="4" fill="url(#panel4)" stroke="#251107" stroke-width="2"/>
+          <rect x="52" y="212" width="136" height="146" rx="3" fill="none" stroke="#caa06a" stroke-width="1.2" opacity=".55"/>
+          <circle cx="120" cy="107" r="26" fill="none" stroke="#f0c070" stroke-width="1.6" opacity=".75"/>
+          <circle cx="120" cy="107" r="12" fill="#f0c070" opacity=".5"/>
+          <circle cx="120" cy="285" r="34" fill="none" stroke="#f0c070" stroke-width="1.6" opacity=".75"/>
+          <path d="M120 255 L138 285 L120 315 L102 285 Z" fill="none" stroke="#f0c070" stroke-width="1.5" opacity=".65"/>
+          <rect x="10" y="60" width="14" height="40" rx="3" fill="#251107"/>
+          <rect x="10" y="180" width="14" height="40" rx="3" fill="#251107"/>
+          <rect x="10" y="300" width="14" height="40" rx="3" fill="#251107"/>
+          <circle cx="196" cy="210" r="11" fill="#f0c070" stroke="#633820" stroke-width="2.5"/>
+          <circle cx="196" cy="210" r="4" fill="#633820"/>
+        </svg>
+      </div>
+      <div class="door-glow"></div>
+    </div>
+    <div class="door-info">
+      <span class="door-number">04 ✨</span>
+      <h3 class="door-title" data-i18n="door4_title">Sự hòa quyện giữa âm nhạc truyền thống &amp; hiện đại</h3>
+      <span class="door-enter">Bước vào →</span>
+      <!-- ===== 3 Ô ẢNH PNG DƯỚI NÚT BƯỚC VÀO (KHÔNG VIỀN) ===== -->
+<div class="door-png-row">
+  <div class="door-png-item">
+    <img src="phuannhanhnhanh.jpg" alt="" loading="lazy"
+         onerror="this.style.opacity='0';this.parentElement.classList.add('is-empty')">
+  </div>
+</div>
+</section>
+<!-- ==================== HÀNH TRÌNH 4 ==================== -->
 <section class="container journey" id="thoi-dai-moi">
-  <div class="journey-panel reveal">
-    <span class="journey-badge" data-i18n="j4_badge"></span>
-    <h2 data-i18n-html="j4_title"></h2>
-    <p data-i18n-html="j4_p1"></p>
-    <p data-i18n-html="j4_p2"></p>
+  <div class="journey-panel">
+    <span class="journey-badge" data-i18n="j4_badge">✦ Journey 4 · Modern Era</span>
+    <h2 data-i18n-html="j4_title">The blend of traditional and modern music</h2>
+    <p data-i18n="j4_p1">If earlier artisans guard the roots, artist Phú An chose a bold path: becoming a connector who blends tradition with modernity.</p>
 
-    <!-- BỐ CỤC ẢNH 5: 3 ảnh tam giác so le -->
     <div class="photo-triptych">
-      <figure class="photo photo-t1">
-        <img src="phu-an-1.jpg" alt="" loading="lazy">
-        <figcaption>[TIÊU ĐỀ]</figcaption>
-      </figure>
-      <figure class="photo photo-t2">
-        <img src="phu-an-2.jpg" alt="" loading="lazy">
-        <figcaption>[TIÊU ĐỀ]</figcaption>
-      </figure>
-      <figure class="photo photo-t3">
-        <img src="phu-an-3.jpg" alt="" loading="lazy">
-        <figcaption>[TIÊU ĐỀ]</figcaption>
-      </figure>
+      <figure class="photo photo-t1"><img src="phu-an-1.jpg" alt="" loading="lazy"><figcaption>[CAPTION]</figcaption></figure>
+      <figure class="photo photo-t2"><img src="phu-an-2.jpg" alt="" loading="lazy"><figcaption>[CAPTION]</figcaption></figure>
+      <figure class="photo photo-t3"><img src="phu-an-3.jpg" alt="" loading="lazy"><figcaption>[CAPTION]</figcaption></figure>
     </div>
 
-    <p data-i18n-html="j4_p3"></p>
-    <p data-i18n-html="j4_p4"></p>
-    <p data-i18n-html="j4_p5"></p>
+    <p data-i18n="j4_p2">Phú An is a Vietnamese traditional instrument performer and music producer. Trained at the Vietnam National Academy of Music in đàn bầu, ethnic percussion and music pedagogy, she is proficient in đàn bầu, ethnic drums, đàn T’rưng and sáo mèo. She recently released two debuts, “Non” and “Nước”, blending traditional instruments with Electronic material.</p>
+
+    <div class="journey-video">
+      <video controls preload="metadata" playsinline style="width:100%;aspect-ratio:16/9;display:block;border:0;background:#1c0e05;">
+    <source src="Cre Facebook Phú An.mp4" type="video/mp4">
+    </div>
+     <p class="video-caption" data-i18n="j4_vidcap">[VIDEO CAPTION]</p>
+
+    <p data-i18n="j4_p3">Sharing with us, Phú An said renewal does not mean changing the roots. In her two debuts, electronic sound is only a backdrop layer, so tradition remains at the centre. By blending traditional music with modern sound, she hopes traditional music can step out of familiar spaces and come closer to the public, especially the young generation.</p>
   </div>
 </section>
 
@@ -513,34 +1020,31 @@
     <!-- [CHÈN VIDEO] Thay VIDEO_ID_HERE bằng ID YouTube hoặc đường dẫn file mp4 -->
     <!-- Ví dụ YouTube: src="https://www.youtube.com/embed/VIDEO_ID_HERE" -->
     <!-- Ví dụ file local: <video controls src="videos/final.mp4"></video> -->
-    <iframe id="finalVideo" src="https://www.youtube.com/embed/G7EQJm-5jHA?si=l4NuXukJRUfMt4tD"
-            title="Video cuối bài" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen></iframe>
+    <iframe src="https://www.youtube.com/embed/ic9dRwOd1fs?si=Cr2QTVxxPPldxdZW" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
   </div>
 </section>
 
 <!-- ==================== POLL + COMMENT ==================== -->
 <section class="container" id="tuong-tac">
-  <div class="section-head reveal">
-    <span class="section-kicker" data-i18n="inter_kicker"></span>
-    <h2 class="section-title" data-i18n-html="inter_title"></h2>
-    <p class="section-desc" data-i18n="inter_desc"></p>
+  <div class="section-head">
+    <span class="section-kicker" data-i18n="inter_kicker">Interact</span>
+    <h2 class="section-title" data-i18n-html="inter_title">What do you think of <em>this journey</em>?</h2>
   </div>
   <div class="interact-grid">
-    <div class="card-panel reveal">
-      <h3 data-i18n="poll_title"></h3>
-      <p class="hint" data-i18n="poll_hint"></p>
+    <div class="card-panel">
+      <h3 data-i18n="poll_title">📊 Quick poll</h3>
+      <p class="hint" data-i18n="poll_hint">What matters most to keep folk art alive?</p>
       <div id="pollList"></div>
-      <button class="poll-btn" id="pollBtn" disabled data-i18n="poll_btn"></button>
+      <button class="poll-btn" id="pollBtn" disabled data-i18n="poll_btn">Vote</button>
       <p class="poll-total" id="pollTotal"></p>
     </div>
-    <div class="card-panel reveal">
-      <h3 data-i18n="cmt_title"></h3>
-      <p class="hint" data-i18n="cmt_hint"></p>
+    <div class="card-panel">
+      <h3 data-i18n="cmt_title">💬 Leave a comment</h3>
+      <p class="hint" data-i18n="cmt_hint">Share your thoughts — we are always listening.</p>
       <div class="comment-form">
         <input type="text" id="cName" data-i18n-ph="cmt_name_ph" maxlength="40">
         <textarea id="cText" rows="3" data-i18n-ph="cmt_text_ph" maxlength="300"></textarea>
-        <button id="cSend" data-i18n="cmt_send"></button>
+        <button id="cSend" data-i18n="cmt_send">Send</button>
       </div>
       <p class="comment-count" id="cCount"></p>
       <div id="commentList"></div>
@@ -550,12 +1054,12 @@
 
 <!-- FOOTER -->
 <footer>
-  <div class="logo" data-i18n="foot_logo"></div>
-  <p data-i18n="foot_text"></p>
-  <div class="cr" data-i18n="foot_cr"></div>
+  <div class="logo" data-i18n="foot_logo">♪ Motion Picture</div>
+  <p data-i18n="foot_text">A multimedia journalism project on keeping Vietnamese folk art alive — where tradition meets modernity, where youth continue the path of their forebears.</p>
+  <div class="cr" data-i18n="foot_cr">© 2025 · Team of 6</div>
 </footer>
 
-<script src="i18n.js"></script>
-<script src="main.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
