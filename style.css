@@ -1505,3 +1505,65 @@ footer .cr{font-size:.74rem;color:var(--cream);opacity:.6}
   .door-png-row { justify-content: center; gap: 10px; }
   .door-png-item { width: 78px; height: 78px; }
 }
+/* ============================================================
+   LIGHTBOX — BẤM ẢNH PHÓNG TO
+   ============================================================ */
+img{
+  cursor: zoom-in;
+}
+
+#lightbox{
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(20, 10, 5, .92);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s ease, visibility .3s ease;
+  cursor: zoom-out;
+}
+#lightbox.open{
+  opacity: 1;
+  visibility: visible;
+}
+#lightbox img{
+  max-width: 95vw;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .7);
+  border: 2px solid rgba(243, 177, 90, .4);
+  transform: scale(.95);
+  transition: transform .35s ease;
+  cursor: default;
+}
+#lightbox.open img{
+  transform: scale(1);
+}
+#lightbox .lb-close{
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(243, 177, 90, .2);
+  border: 1px solid rgba(243, 177, 90, .5);
+  color: #ffc978;
+  font-size: 1.4rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: .25s;
+}
+#lightbox .lb-close:hover{
+  background: rgba(243, 177, 90, .35);
+  transform: scale(1.1);
+}
