@@ -238,7 +238,7 @@ const I18N = {
     cmt_seed1_name:'Minh Anh', cmt_seed1_text:'Reading this makes me want to visit Bích Câu right away. Thank you!',
     cmt_seed2_name:'Hữu Đạt', cmt_seed2_text:'The instrument-crafting game is great — only after finishing do I understand how hard the craft is.',
     cmt_seed3_name:'Thu Trang', cmt_seed3_text:'Very inspiring. Supporting young artists like Phú An!',
-    foot_logo:'♪ Motion Picture',
+    foot_logo:'♪ HEARITAGE',
     foot_text:'A multimedia journalism project on keeping Vietnamese folk art alive — where tradition meets modernity, where youth continue the path of their forebears.',
     foot_cr:'© 2025 · Team of 6',
     music_label:'Music: Non / Nước — Phú An',
