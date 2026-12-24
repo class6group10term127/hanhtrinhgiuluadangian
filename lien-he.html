@@ -3,159 +3,262 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Liên hệ — Bức tranh chuyển động</title>
+<title>Liên hệ — HEARITAGE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,600&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,600;1,900&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 <style>
 /* ============================================================
-   BẢNG MÀU
+   BẢNG MÀU SÁNG ẤM — ĐỒNG BỘ VỚI TRANG CHỦ
    Soil #492F1F | Roman #705336 | Wood #6C3925
    TerraCotta #AA613C | Antique Ivory #B4946B
    ============================================================ */
 :root{
-  --soil:#492F1F;--wood:#6C3925;--terra:#AA613C;--ivory:#B4946B;
-  --cream:#F4E9D8;--ink:#2A1B11;--gold:#D8A657;
-  --ft:'Playfair Display',Georgia,serif;--fb:'Be Vietnam Pro',system-ui,sans-serif;
+  --bg-1:#5a3318;
+  --bg-2:#7e4621;
+  --bg-3:#9a582b;
+  --bg-deep:#442512;
+  --ivory:#fff8ec;
+  --cream:#f7e7cf;
+  --gold:#f3b15a;
+  --gold-bright:#ffc978;
+  --terra:#d97a45;
+  --line:rgba(255,244,224,.22);
 }
-*{margin:0;padding:0;box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-  font-family:var(--fb);color:var(--ink);line-height:1.7;overflow-x:hidden;
-  background:
-    radial-gradient(circle at 15% 15%,rgba(180,148,107,.28),transparent 45%),
-    radial-gradient(circle at 85% 85%,rgba(170,97,60,.22),transparent 45%),
-    linear-gradient(160deg,#3B2618 0%,#4A2F1D 45%,#3A2214 100%);
-  background-attachment:fixed;min-height:100vh;
+  font-family:'Be Vietnam Pro',sans-serif;
+  background:linear-gradient(160deg,#5a3318 0%,#7e4621 45%,#6a3a1c 100%);
+  background-attachment:fixed;
+  color:var(--ivory);
+  line-height:1.65;
+  overflow-x:hidden;
+  min-height:100vh;
 }
-a{color:inherit;text-decoration:none}
-button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 img{max-width:100%;display:block}
-::selection{background:var(--terra);color:var(--cream)}
-::-webkit-scrollbar{width:10px}
-::-webkit-scrollbar-track{background:var(--soil)}
-::-webkit-scrollbar-thumb{background:linear-gradient(var(--terra),var(--ivory));border-radius:10px}
+a{color:inherit;text-decoration:none}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
 
-/* ============================================================
-   HEADER
-   ============================================================ */
+/* SCROLLBAR */
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:#3e2210}
+::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg,var(--gold),var(--terra));
+  border-radius:10px;border:2px solid #3e2210;
+}
+::-webkit-scrollbar-thumb:hover{background:var(--gold-bright)}
+*{scrollbar-color:#d99248 #3e2210;scrollbar-width:thin}
+
+/* MUSIC BTN */
+.music-btn{
+  position:fixed;right:20px;bottom:20px;z-index:99;
+  width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(145deg,var(--gold),var(--terra));
+  color:#fff;border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 24px rgba(0,0,0,.35);transition:.25s;
+}
+.music-btn:hover{transform:scale(1.06);filter:brightness(1.08)}
+.music-btn.playing{animation:pulse 1.6s infinite}
+@keyframes pulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(243,177,90,.65)}
+  50%{box-shadow:0 0 0 12px rgba(243,177,90,0)}
+}
+.music-label{
+  position:fixed;right:20px;bottom:82px;z-index:98;
+  font-size:.8rem;font-style:italic;
+  background:rgba(62,34,16,.92);
+  padding:6px 12px;border-radius:20px;
+  border:1px solid var(--line);
+  max-width:220px;opacity:0;transform:translateY(6px);
+  transition:.25s;pointer-events:none;
+}
+.music-btn:hover + .music-label,
+.music-btn.playing + .music-label{opacity:1;transform:translateY(0)}
+
+/* HEADER */
 header{
-  position:sticky;top:0;z-index:100;backdrop-filter:blur(14px);
-  background:linear-gradient(180deg,rgba(42,27,17,.92),rgba(73,47,31,.78));
-  border-bottom:1px solid rgba(180,148,107,.28);
-  box-shadow:0 8px 30px rgba(0,0,0,.35);
+  position:sticky;top:0;z-index:90;
+  background:rgba(62,34,16,.86);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
 }
 .nav-wrap{
-  max-width:1240px;margin:auto;padding:14px 22px;
-  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  max-width:1300px;margin:0 auto;
+  display:flex;align-items:center;gap:20px;
+  padding:10px 24px;
 }
 .brand{display:flex;align-items:center;gap:12px}
-.brand-mark{
-  width:44px;height:44px;border-radius:50%;
-  background:conic-gradient(from 210deg,var(--gold),var(--terra),var(--ivory),var(--gold));
-  display:grid;place-items:center;color:var(--soil);
-  font-family:var(--ft);font-weight:900;font-size:1.15rem;
-  box-shadow:0 0 0 2px rgba(216,166,87,.35),0 6px 18px rgba(0,0,0,.4);
-  animation:spinSlow 14s linear infinite;
-}
-@keyframes spinSlow{to{transform:rotate(360deg)}}
-.brand-text{display:flex;flex-direction:column;line-height:1.15}
-.brand-text b{font-family:var(--ft);color:var(--cream);font-size:1.02rem;letter-spacing:.4px}
-.brand-text span{font-size:.68rem;color:var(--ivory);letter-spacing:2.4px;text-transform:uppercase}
+.brand-logo{
+  width:50px;height:50px;border-radius:15%;
+  background:linear-gradient(145deg,var(--gold-bright),var(--terra));
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;flex-shrink:0;
 
-nav ul{display:flex;list-style:none;gap:6px;flex-wrap:wrap}
-nav a{
-  display:block;padding:9px 15px;border-radius:999px;font-size:.86rem;font-weight:500;
-  color:var(--cream);position:relative;transition:.28s;white-space:nowrap;
+  box-shadow:0 4px 14px rgba(0,0,0,.3);
+  font-size:1.1rem;color:#4a250e;font-weight:700;
 }
-nav a::after{
-  content:"";position:absolute;left:50%;bottom:4px;width:0;height:2px;
-  background:linear-gradient(90deg,var(--gold),var(--terra));
-  transform:translateX(-50%);transition:width .3s;border-radius:2px;
+.brand-logo img{width:100%;height:100%;object-fit:cover}
+.brand-text b{display:block;font-size:.95rem;font-family:'Playfair Display',serif;letter-spacing:.2px}
+.brand-text span{font-size:.7rem;opacity:.75;font-style:italic;letter-spacing:.4px}
+nav{margin-left:auto}
+nav ul{display:flex;gap:24px;list-style:none}
+nav a{font-size:.86rem;font-weight:500;opacity:.85;transition:.2s;position:relative;white-space:nowrap}
+nav a:hover,nav a.active{opacity:1;color:var(--gold-bright)}
+nav a.active::after{
+  content:'';position:absolute;left:0;right:0;bottom:-6px;
+  height:2px;background:var(--gold);border-radius:2px;
 }
-nav a:hover{background:rgba(180,148,107,.16);color:var(--gold)}
-nav a:hover::after{width:60%}
-nav a.active{background:rgba(216,166,87,.18);color:var(--gold);box-shadow:inset 0 0 0 1px rgba(216,166,87,.4)}
-
-.lang-toggle{
-  display:flex;border-radius:999px;overflow:hidden;margin-left:6px;flex-shrink:0;
-  border:1px solid rgba(216,166,87,.45);background:rgba(42,27,17,.55);
-  box-shadow:inset 0 0 0 1px rgba(180,148,107,.15);
-}
+.lang-toggle{display:flex;gap:4px;margin-left:16px;border:1px solid var(--line);border-radius:999px;padding:2px}
 .lang-toggle button{
-  padding:8px 14px;font-size:.78rem;font-weight:600;letter-spacing:.8px;
-  color:var(--ivory);transition:.25s;
+  background:transparent;border:none;color:var(--ivory);
+  padding:4px 12px;border-radius:999px;
+  font-size:.74rem;cursor:pointer;transition:.2s;font-weight:600;
 }
-.lang-toggle button.active{background:linear-gradient(135deg,var(--gold),var(--terra));color:var(--soil)}
-.lang-toggle button:hover:not(.active){color:var(--gold);background:rgba(180,148,107,.14)}
-
-/* ============================================================
-   NÚT NHẠC NỔI
-   ============================================================ */
-.music-btn{
-  position:fixed;right:22px;bottom:22px;z-index:400;width:60px;height:60px;border-radius:50%;
-  background:linear-gradient(145deg,var(--terra),var(--wood));color:var(--cream);
-  display:grid;place-items:center;
-  box-shadow:0 10px 28px rgba(0,0,0,.5),inset 0 0 0 2px rgba(216,166,87,.4);transition:.3s;
-}
-.music-btn:hover{transform:scale(1.09) rotate(8deg)}
-.music-btn.playing{animation:pulse 1.8s ease-in-out infinite}
-@keyframes pulse{
-  0%,100%{box-shadow:0 0 0 0 rgba(216,166,87,.6),0 10px 28px rgba(0,0,0,.5)}
-  50%{box-shadow:0 0 0 18px rgba(216,166,87,0),0 10px 28px rgba(0,0,0,.5)}
-}
+.lang-toggle button.active{background:var(--gold);color:#3e2210}
 
 /* ============================================================
    PHẦN GIỚI THIỆU ĐẦU TRANG
    ============================================================ */
-.about-hero{max-width:960px;margin:0 auto;padding:56px 22px 42px;text-align:center}
+.about-hero{
+  position:relative;overflow:hidden;
+  max-width:960px;margin:0 auto;padding:56px 22px 42px;text-align:center;
+}
+.about-hero > *:not(.hero-notes){position:relative;z-index:3}
 .about-eyebrow{
-  display:inline-block;letter-spacing:5px;font-size:.7rem;text-transform:uppercase;
-  color:var(--gold);border:1px solid rgba(216,166,87,.45);
-  padding:7px 20px;border-radius:999px;margin-bottom:22px;background:rgba(42,27,17,.5);
+  display:inline-block;letter-spacing:.28em;font-size:.72rem;text-transform:uppercase;
+  color:var(--gold-bright);font-weight:700;
+  border:1px solid rgba(243,177,90,.45);
+  padding:5px 16px;border-radius:999px;margin-bottom:22px;
+  background:rgba(62,34,16,.4);
 }
 .about-title{
-  font-family:var(--ft);font-weight:900;color:var(--cream);
-  font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.2;margin-bottom:18px;
-  text-shadow:0 6px 30px rgba(0,0,0,.45);
+  font-family:var(--ft);font-weight:900;color:var(--ivory);
+  font-size:clamp(1.9rem,4.5vw,3.1rem);line-height:1.15;margin-bottom:18px;
+  text-shadow:0 4px 24px rgba(0,0,0,.5);
 }
-.about-title em{color:var(--gold);font-style:italic}
+.about-title em{color:var(--gold-bright);font-style:italic}
 .about-lead{
-  max-width:760px;margin:0 auto;color:#E8DAC2;
+  max-width:760px;margin:0 auto;color:var(--cream);
   font-size:clamp(.94rem,1.5vw,1.06rem);font-weight:300;line-height:1.8;
+  font-style:italic;opacity:.95;
 }
 .about-cards{
   display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
   gap:18px;max-width:960px;margin:34px auto 0;text-align:left;
 }
 .about-mini{
-  background:linear-gradient(150deg,rgba(244,233,216,.94),rgba(180,148,107,.82));
-  border-radius:16px;padding:18px 20px;
-  box-shadow:0 14px 36px rgba(0,0,0,.25);border-left:4px solid var(--terra);
+  background:linear-gradient(160deg,rgba(126,70,33,.85),rgba(68,37,18,.92));
+  border:1px solid var(--line);border-radius:16px;padding:18px 20px;
+  box-shadow:0 14px 36px rgba(0,0,0,.28);border-left:3px solid var(--gold);
 }
 .about-mini b{
-  display:block;font-family:var(--ft);color:var(--wood);
+  display:block;font-family:var(--ft);color:var(--gold-bright);
   font-size:1rem;margin-bottom:6px;
 }
-.about-mini span{font-size:.82rem;color:#4A3320;line-height:1.6;font-weight:300}
+.about-mini span{font-size:.84rem;color:var(--cream);line-height:1.6;font-weight:300;opacity:.92}
+
+/* ============================================================
+   DẢI KHUÔNG NHẠC — NỐT NHẠC CHẠY
+   ============================================================ */
+.music-staff{
+  position:relative;
+  height:96px;
+  overflow:hidden;
+  background:
+    linear-gradient(180deg,
+      rgba(42,20,8,.94) 0%,
+      rgba(90,51,24,.86) 50%,
+      rgba(126,70,33,.94) 100%);
+  border-top:1px solid rgba(243,177,90,.25);
+  border-bottom:1px solid rgba(243,177,90,.25);
+  box-shadow:inset 0 12px 28px rgba(0,0,0,.38),
+             inset 0 -12px 28px rgba(0,0,0,.28);
+}
+.staff-lines{
+  position:absolute;
+  left:0;right:0;
+  top:50%;
+  transform:translateY(-50%);
+  height:48px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:0 6px;
+  pointer-events:none;
+}
+.staff-lines span{
+  display:block;
+  height:1px;
+  background:linear-gradient(90deg,
+    transparent 0%,
+    rgba(243,177,90,.35) 8%,
+    rgba(243,177,90,.6) 50%,
+    rgba(243,177,90,.35) 92%,
+    transparent 100%);
+}
+.staff-notes{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+}
+.staff-notes .sn{
+  position:absolute;
+  font-family:'Playfair Display',serif;
+  font-size:1.3rem;
+  line-height:1;
+  color:var(--gold-bright,#ffc978);
+  text-shadow:0 0 10px rgba(243,177,90,.75);
+  white-space:nowrap;
+  animation:noteRun linear infinite;
+  will-change:transform,opacity;
+  transform:translateY(-50%);
+}
+@keyframes noteRun{
+  0%   { transform:translate(-80px, -50%); opacity:0; }
+  8%   { opacity:1; }
+  92%  { opacity:1; }
+  100% { transform:translate(calc(100vw + 80px), -50%); opacity:0; }
+}
+.staff-notes .sn.bob{ animation-name:noteRunBob; }
+@keyframes noteRunBob{
+  0%   { transform:translate(-80px, -50%); opacity:0; }
+  8%   { opacity:1; }
+  25%  { transform:translate(25vw, calc(-50% - 4px)); }
+  50%  { transform:translate(50vw, calc(-50% + 3px)); }
+  75%  { transform:translate(75vw, calc(-50% - 3px)); }
+  92%  { opacity:1; }
+  100% { transform:translate(calc(100vw + 80px), -50%); opacity:0; }
+}
+@media(max-width:640px){
+  .music-staff{ height:76px; }
+  .staff-lines{ height:36px; }
+  .staff-notes .sn{ font-size:1rem; }
+}
 
 /* ============================================================
    TIÊU ĐỀ MỤC THÀNH VIÊN
    ============================================================ */
 .team-head{text-align:center;max-width:720px;margin:0 auto 30px;padding:0 20px}
 .team-head .kicker{
-  display:inline-block;font-size:.68rem;letter-spacing:5px;text-transform:uppercase;
-  color:var(--gold);margin-bottom:10px;font-weight:600;
+  display:inline-block;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--gold-bright);font-weight:600;
+  border:1px solid rgba(243,177,90,.45);
+  padding:5px 16px;border-radius:999px;
+  background:rgba(62,34,16,.35);margin-bottom:14px;
 }
 .team-head h2{
-  font-family:var(--ft);font-size:clamp(1.5rem,3vw,2.1rem);
-  color:var(--cream);font-weight:800;margin-bottom:10px;
+  font-family:var(--ft);font-size:clamp(1.7rem,3.2vw,2.5rem);
+  color:var(--ivory);font-weight:700;margin-bottom:10px;line-height:1.15;
 }
-.team-head h2 em{color:var(--gold);font-style:italic}
-.team-head p{color:#DCCBB2;font-size:.92rem;font-weight:300}
+.team-head h2 em{color:var(--gold-bright);font-style:italic}
+.team-head p{color:var(--cream);font-size:.92rem;font-weight:300;opacity:.9}
 
 /* ============================================================
-   LƯỚI 6 THÀNH VIÊN — TỐI ƯU ẢNH NGANG
+   LƯỚI 6 THÀNH VIÊN — ẢNH NGANG 16:10
    ============================================================ */
 .team-grid{
   display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
@@ -165,16 +268,17 @@ nav a.active{background:rgba(216,166,87,.18);color:var(--gold);box-shadow:inset 
 @media (max-width:600px){.team-grid{grid-template-columns:1fr}}
 
 .member-card{
-  background:linear-gradient(145deg,#EFE2C9 0%,#DEC5A1 55%,#C9AE86 100%);
+  background:linear-gradient(165deg,rgba(138,78,38,.85),rgba(74,40,18,.92));
+  border:1px solid rgba(243,177,90,.35);
   border-radius:18px;padding:0 0 22px;text-align:center;
-  box-shadow:0 16px 40px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.45);
-  border-top:4px solid var(--terra);
-  transition:transform .35s ease,box-shadow .35s ease;
+  box-shadow:0 16px 40px rgba(0,0,0,.32);
+  transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;
   overflow:hidden;position:relative;
 }
 .member-card:hover{
   transform:translateY(-8px);
-  box-shadow:0 24px 55px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.55);
+  box-shadow:0 24px 55px rgba(0,0,0,.45),0 0 24px rgba(243,177,90,.22);
+  border-color:rgba(243,177,90,.6);
 }
 
 /* KHUNG ẢNH NGANG 16:10 */
@@ -183,11 +287,11 @@ nav a.active{background:rgba(216,166,87,.18);color:var(--gold);box-shadow:inset 
   background:radial-gradient(circle at 35% 30%,#E8B76A 0%,#D8963E 45%,#B86A28 100%);
   display:grid;place-items:center;
   font-family:var(--ft);font-size:3.6rem;font-weight:900;color:#3B2313;
-  overflow:hidden;position:relative;border-bottom:3px solid var(--gold);
+  overflow:hidden;position:relative;border-bottom:2px solid rgba(243,177,90,.5);
 }
 .member-photo img{
   width:100%;height:100%;object-fit:cover;
-  object-position:center 30%;   /* ưu tiên khuôn mặt */
+  object-position:center 30%;
   transition:transform .6s ease;
 }
 .member-card:hover .member-photo img{transform:scale(1.06)}
@@ -196,63 +300,97 @@ nav a.active{background:rgba(216,166,87,.18);color:var(--gold);box-shadow:inset 
 .member-initial{
   position:absolute;left:14px;bottom:-22px;
   width:54px;height:54px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#E8B76A 0%,#D8963E 45%,#B86A28 100%);
+  background:radial-gradient(circle at 35% 30%,#ffd98a,#d9822b 70%,#8f4216 100%);
   display:grid;place-items:center;
-  font-family:var(--ft);font-size:1.4rem;font-weight:900;color:#3B2313;
-  box-shadow:0 6px 16px rgba(108,57,37,.45),0 0 0 3px var(--cream);
+  font-family:var(--ft);font-size:1.4rem;font-weight:900;color:#3a1c0d;
+  box-shadow:0 6px 16px rgba(0,0,0,.5),0 0 0 3px var(--cream);
   z-index:2;
 }
 
 .member-body{padding:32px 20px 0}
 .member-name{
   font-family:var(--ft);font-size:1.18rem;font-weight:800;
-  color:#4A2C18;margin-bottom:6px;
+  color:var(--gold-bright);margin-bottom:6px;
+  text-shadow:0 1px 8px rgba(0,0,0,.45);
 }
 .member-role{
   font-size:.72rem;font-weight:700;letter-spacing:1.8px;
-  text-transform:uppercase;color:var(--terra);margin-bottom:14px;
+  text-transform:uppercase;color:var(--ivory);margin-bottom:14px;
 }
-.member-contact{font-size:.8rem;color:#5A3D27;line-height:1.9}
+.member-contact{font-size:.8rem;color:var(--cream);line-height:1.9}
 .member-contact div{display:flex;align-items:center;justify-content:center;gap:6px}
-.member-contact svg{width:14px;height:14px;fill:var(--wood);flex-shrink:0}
+.member-contact svg{width:14px;height:14px;fill:var(--gold);flex-shrink:0}
 
 /* ============================================================
    LIÊN HỆ CHUNG
    ============================================================ */
 .general-contact{
   max-width:960px;margin:0 auto 70px;padding:26px 28px;border-radius:18px;
-  background:linear-gradient(150deg,rgba(244,233,216,.94),rgba(180,148,107,.85));
-  box-shadow:0 16px 40px rgba(0,0,0,.28);color:var(--soil);
+  background:linear-gradient(180deg,rgba(122,68,33,.55),rgba(62,34,16,.62));
+  border:1px solid var(--line);
+  backdrop-filter:blur(6px);
+  box-shadow:0 16px 40px rgba(0,0,0,.28);color:var(--cream);
 }
 .general-contact h3{
-  font-family:var(--ft);font-size:1.2rem;color:var(--wood);margin-bottom:16px;
+  font-family:var(--ft);font-size:1.2rem;color:var(--gold-bright);margin-bottom:16px;
 }
 .general-grid{
   display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;
 }
 .general-item{
-  background:rgba(255,255,255,.55);border-left:4px solid var(--terra);
-  border-radius:12px;padding:12px 16px;font-size:.86rem;
+  background:rgba(255,248,236,.08);
+  border:1px solid var(--line);border-left:3px solid var(--gold);
+  border-radius:12px;padding:12px 16px;font-size:.86rem;color:var(--cream);
 }
 .general-item b{
   display:block;font-size:.7rem;letter-spacing:1.5px;
-  text-transform:uppercase;color:var(--terra);margin-bottom:3px;
+  text-transform:uppercase;color:var(--gold-bright);margin-bottom:3px;
+}
+
+/* ============================================================
+   DẢI ÂM NHẠC UỐN LƯỢN NGĂN CÁCH SECTION
+   ============================================================ */
+.music-divider-wave{
+  height:120px;
+  overflow:hidden;
+  margin:0;
+}
+.music-divider-wave .mdw-svg{
+  width:100%;
+  height:100%;
+  display:block;
+}
+.mdw-notes text{
+  animation:mdwNoteBob 3.2s ease-in-out infinite;
+}
+.mdw-notes text:nth-child(2){ animation-delay:-0.6s; }
+.mdw-notes text:nth-child(3){ animation-delay:-1.2s; }
+.mdw-notes text:nth-child(4){ animation-delay:-1.8s; }
+.mdw-notes text:nth-child(5){ animation-delay:-2.4s; }
+.mdw-notes text:nth-child(6){ animation-delay:-0.9s; }
+.mdw-notes text:nth-child(7){ animation-delay:-1.5s; }
+@keyframes mdwNoteBob{
+  0%,100%{ transform:translateY(0); opacity:.88; }
+  50%    { transform:translateY(-6px); opacity:1; }
+}
+@media (max-width:640px){
+  .music-divider-wave{ height:90px; }
 }
 
 /* ============================================================
    FOOTER
    ============================================================ */
 footer{
-  text-align:center;padding:44px 22px 64px;
-  border-top:1px solid rgba(180,148,107,.25);
-  background:linear-gradient(180deg,transparent,rgba(42,27,17,.65));
+  border-top:1px solid var(--line);
+  padding:44px 24px 26px;text-align:center;
+  background:rgba(62,34,16,.45);
 }
 footer .logo{
-  font-family:var(--ft);font-size:1.4rem;color:var(--gold);
-  font-weight:800;margin-bottom:10px;
+  font-family:'Playfair Display',serif;font-size:1.3rem;font-style:italic;
+  color:var(--gold-bright);margin-bottom:10px;
 }
-footer p{color:var(--ivory);font-size:.78rem;font-weight:300;max-width:580px;margin:auto;opacity:.85}
-footer .cr{margin-top:18px;font-size:.68rem;color:#9C8267;letter-spacing:1.5px}
+footer p{font-size:.83rem;color:var(--cream);opacity:.85;max-width:70ch;margin:0 auto 14px}
+footer .cr{font-size:.74rem;color:var(--cream);opacity:.6}
 
 /* RESPONSIVE HEADER */
 @media (max-width:980px){
@@ -266,25 +404,34 @@ footer .cr{margin-top:18px;font-size:.68rem;color:#9C8267;letter-spacing:1.5px}
   nav ul{justify-content:center}
   .lang-toggle{margin-left:auto}
 }
+@media (max-width:700px){
+  nav{display:none}
+  .nav-wrap{justify-content:space-between}
+}
 </style>
 </head>
 <body>
 
-<!-- NÚT NHẠC NỔI -->
-<button class="music-btn" id="musicBtn" aria-label="Music" onclick="toggleMusic()">
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/>
-  </svg>
+<!-- NHẠC NỀN -->
+<audio id="bgMusic" preload="none">
+  <source src="non.mp3" type="audio/mpeg">
+</audio>
+<button class="music-btn" id="musicBtn" aria-label="Music">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
 </button>
+<div class="music-label" id="musicLabel"></div>
 
 <!-- HEADER -->
 <header>
   <div class="nav-wrap">
     <a href="./index.html" class="brand">
-      <div class="brand-mark">♪</div>
+      <!-- LOGO CỦA BẠN -->
+      <div class="brand-logo">
+        <img src="BCTT WEB LOGO (1).png" alt="Logo" onerror="this.style.display='none';this.parentElement.innerHTML='<span>♪</span>'">
+      </div>
       <div class="brand-text">
-        <b data-i18n="brand">Bức tranh chuyển động</b>
-        <span data-i18n="brand_sub">Hành trình giữ lửa dân gian</span>
+        <b data-i18n="brand">HEARITAGE</b>
+        <span data-i18n="brand_sub">The journey to keep folk fire alive</span>
       </div>
     </a>
     <nav>
@@ -292,25 +439,27 @@ footer .cr{margin-top:18px;font-size:.68rem;color:#9C8267;letter-spacing:1.5px}
         <li><a href="./index.html#ca-tru" data-i18n="nav1">Ca trù · Xẩm</a></li>
         <li><a href="./index.html#dan-nhi" data-i18n="nav2">Đàn nhị</a></li>
         <li><a href="./index.html#dan-tranh" data-i18n="nav3">Đàn tranh</a></li>
-        <li><a href="./index.html#thoi-dai-moi" data-i18n="nav4">Thời đại mới</a></li>
-        <li><a href="./lien-he.html" class="active" data-i18n="nav5">Liên hệ</a></li>
+        <li><a href="./index.html#thoi-dai-moi" data-i18n="nav4">Modern Era</a></li>
+        <li><a href="lien-he.html" class="active" data-i18n="nav5">Contact</a></li>
       </ul>
     </nav>
     <div class="lang-toggle">
-      <button id="btnVI" class="active" onclick="setLang('vi')">VI</button>
-      <button id="btnEN" onclick="setLang('en')">EN</button>
+      <button id="btnVI" onclick="setLang('vi')">VI</button>
+      <button id="btnEN" class="active" onclick="setLang('en')">EN</button>
     </div>
   </div>
 </header>
 
-<!-- PHẦN GIỚI THIỆU -->
-<section class="about-hero">
+<!-- PHẦN GIỚI THIỆU + NỐT NHẠC BAY NỀN -->
+<section class="about-hero" id="top">
+  <div class="hero-notes" id="heroNotes"></div>
+
   <span class="about-eyebrow" data-i18n="about_eyebrow">Về chúng tôi</span>
   <h1 class="about-title" data-i18n-html="about_title">
     Sáu người trẻ, <em>một hành trình</em> giữ lửa dân gian
   </h1>
   <p class="about-lead" data-i18n="about_lead">
-    “Bức tranh chuyển động” là dự án báo chí đa phương tiện do nhóm 6 sinh viên thực hiện, đi qua bốn hành trình:
+    "HEARITAGE" là dự án báo chí đa phương tiện do nhóm 6 sinh viên thực hiện, đi qua bốn hành trình:
     những lớp học Ca trù – Hát xẩm “0 đồng” giữa lòng Hà Nội, xưởng chế tác đàn nhị thủ công ở làng Chàng Sơn,
     cô sinh viên năm nhất say mê cây đàn tranh 17 dây, và nghệ sĩ Phú An — người hòa quyện nhạc cụ truyền thống
     với chất liệu Electronic/Synth. Chúng tôi tin rằng truyền thống không nằm yên trong quá khứ, mà đang chuyển động
@@ -322,7 +471,7 @@ footer .cr{margin-top:18px;font-size:.68rem;color:#9C8267;letter-spacing:1.5px}
       <span data-i18n="about_m1_d">Ghi chép, bảo tồn và lan tỏa những câu chuyện giữ lửa nghệ thuật dân gian Việt Nam.</span>
     </div>
     <div class="about-mini">
-      <b data-i18n="about_m2_t">Cách làm</b>
+      <b data-i18n="about_m2_t">Phương pháp</b>
       <span data-i18n="about_m2_d">Điền dã thực tế, phỏng vấn nghệ nhân, ghi hình – chụp ảnh và số hóa thành trải nghiệm tương tác.</span>
     </div>
     <div class="about-mini">
@@ -331,6 +480,14 @@ footer .cr{margin-top:18px;font-size:.68rem;color:#9C8267;letter-spacing:1.5px}
     </div>
   </div>
 </section>
+
+<!-- ==================== DẢI KHUÔNG NHẠC ==================== -->
+<div class="music-staff" aria-hidden="true">
+  <div class="staff-lines">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="staff-notes" id="staffNotes"></div>
+</div>
 
 <!-- TIÊU ĐỀ THÀNH VIÊN -->
 <div class="team-head">
@@ -356,34 +513,67 @@ footer .cr{margin-top:18px;font-size:.68rem;color:#9C8267;letter-spacing:1.5px}
     </div>
     <div class="general-item">
       <b data-i18n="contact_addr_l">Địa chỉ</b>
-      <span>Trường Đại học Ngoại ngữ - Đại học Quốc Gia Hà Nội</span>
+      <span>Học viện Báo chí &amp; Tuyên truyền, Hà Nội</span>
     </div>
   </div>
 </section>
 
+<!-- ==================== DẢI ÂM NHẠC UỐN LƯỢN ==================== -->
+<div class="music-divider-wave" aria-hidden="true">
+  <svg class="mdw-svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="mdwWaveGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#442512"/>
+        <stop offset="50%" stop-color="#9a582b"/>
+        <stop offset="100%" stop-color="#442512"/>
+      </linearGradient>
+    </defs>
+    <path d="M 0 64 C 240 10, 420 110, 720 60 C 1020 10, 1200 110, 1440 56"
+          fill="none" stroke="url(#mdwWaveGrad)" stroke-width="44" stroke-linecap="round" opacity=".85"/>
+    <path d="M 0 64 C 240 10, 420 110, 720 60 C 1020 10, 1200 110, 1440 56"
+          fill="none" stroke="#f3b15a" stroke-width="2.5" opacity=".65"/>
+    <g fill="none" stroke="#ffd98a" stroke-width="1.2" opacity=".45">
+      <path d="M 0 52 C 240 -2, 420 98, 720 48 C 1020 -2, 1200 98, 1440 44"/>
+      <path d="M 0 57 C 240 3, 420 103, 720 53 C 1020 3, 1200 103, 1440 49"/>
+      <path d="M 0 62 C 240 8, 420 108, 720 58 C 1020 8, 1200 108, 1440 54"/>
+      <path d="M 0 67 C 240 13, 420 113, 720 63 C 1020 13, 1200 113, 1440 59"/>
+      <path d="M 0 72 C 240 18, 420 118, 720 68 C 1020 18, 1200 118, 1440 64"/>
+    </g>
+    <g class="mdw-notes" fill="#ffd98a" font-family="'Playfair Display', serif" font-weight="700">
+      <text x="140" y="46" font-size="26">♪</text>
+      <text x="360" y="88" font-size="22">♫</text>
+      <text x="560" y="46" font-size="28">♪</text>
+      <text x="760" y="52" font-size="24">♩</text>
+      <text x="980" y="86" font-size="26">♫</text>
+      <text x="1180" y="46" font-size="24">♪</text>
+      <text x="1340" y="68" font-size="28">♬</text>
+    </g>
+  </svg>
+</div>
+
 <!-- FOOTER -->
 <footer>
-  <div class="logo" data-i18n="foot_logo">♪ Bức tranh chuyển động</div>
-  <p data-i18n="foot_text">Dự án báo chí đa phương tiện về hành trình giữ lửa nghệ thuật dân gian Việt Nam.</p>
-  <div class="cr" data-i18n="foot_cr">© 2025 · Nhóm 6 thành viên</div>
+  <div class="logo" data-i18n="foot_logo">♪ Motion Picture</div>
+  <p data-i18n="foot_text">A multimedia journalism project on keeping Vietnamese folk art alive — where tradition meets modernity, where youth continue the path of their forebears.</p>
+  <div class="cr" data-i18n="foot_cr">© 2025 · Team of 6</div>
 </footer>
 
 <script>
 /* ============================================================
-   1. TỪ ĐIỂN SONG NGỮ (chỉ những key cần cho trang này)
+   1. TỪ ĐIỂN SONG NGỮ
    ============================================================ */
 const I18N = {
   vi:{
-    brand:'Bức tranh chuyển động',
+    brand:'HEARITAGE',
     brand_sub:'Hành trình giữ lửa dân gian',
     nav1:'Ca trù · Xẩm', nav2:'Đàn nhị', nav3:'Đàn tranh',
     nav4:'Thời đại mới', nav5:'Liên hệ',
     about_eyebrow:'Về chúng tôi',
     about_title:'Sáu người trẻ, <em>một hành trình</em> giữ lửa dân gian',
-    about_lead:'“Bức tranh chuyển động” là dự án báo chí đa phương tiện do nhóm 6 sinh viên thực hiện, đi qua bốn hành trình: những lớp học Ca trù – Hát xẩm “0 đồng” giữa lòng Hà Nội, xưởng chế tác đàn nhị thủ công ở làng Chàng Sơn, cô sinh viên năm nhất say mê cây đàn tranh 17 dây, và nghệ sĩ Phú An — người hòa quyện nhạc cụ truyền thống với chất liệu Electronic/Synth. Chúng tôi tin rằng truyền thống không nằm yên trong quá khứ, mà đang chuyển động mỗi ngày nhờ những người trẻ dám bước tiếp và làm mới.',
+    about_lead:'“HEARITAGE” là dự án báo chí đa phương tiện do nhóm 6 sinh viên thực hiện, đi qua bốn hành trình: những lớp học Ca trù – Hát xẩm “0 đồng” giữa lòng Hà Nội, xưởng chế tác đàn nhị thủ công ở làng Chàng Sơn, cô sinh viên năm nhất say mê cây đàn tranh 17 dây, và nghệ sĩ Phú An — người hòa quyện nhạc cụ truyền thống với chất liệu Electronic/Synth. Chúng tôi tin rằng truyền thống không nằm yên trong quá khứ, mà đang chuyển động mỗi ngày nhờ những người trẻ dám bước tiếp và làm mới.',
     about_m1_t:'Sứ mệnh',
     about_m1_d:'Ghi chép, bảo tồn và lan tỏa những câu chuyện giữ lửa nghệ thuật dân gian Việt Nam.',
-    about_m2_t:'Cách làm',
+    about_m2_t:'Phương pháp',
     about_m2_d:'Điền dã thực tế, phỏng vấn nghệ nhân, ghi hình – chụp ảnh và số hóa thành trải nghiệm tương tác.',
     about_m3_t:'Tinh thần',
     about_m3_d:'Tôn trọng gốc di sản, đồng thời cởi mở với hơi thở đương đại của thế hệ trẻ.',
@@ -392,13 +582,13 @@ const I18N = {
     team_desc:'Những người trẻ đã đi, ghi chép và dựng lại hành trình này.',
     contact_info_title:'📬 Liên hệ chung',
     contact_email_l:'Email', contact_phone_l:'Điện thoại', contact_addr_l:'Địa chỉ',
-    foot_logo:'♪ Bức tranh chuyển động',
-    foot_text:'Dự án báo chí đa phương tiện về hành trình giữ lửa nghệ thuật dân gian Việt Nam.',
-    foot_cr:'© 2025 · Nhóm 6 thành viên · Soil · Roman · Wood · TerraCotta · Antique Ivory'
+    foot_logo:'♪ Motion Picture',
+    foot_text:'Dự án báo chí đa phương tiện về hành trình giữ lửa nghệ thuật dân gian Việt Nam — nơi truyền thống gặp hiện đại, nơi người trẻ tiếp bước cha ông.',
+    foot_cr:'© 2025 · Nhóm 6 thành viên'
   },
   en:{
     brand:'Motion Picture',
-    brand_sub:'Folk fire journey',
+    brand_sub:'The journey to keep folk fire alive',
     nav1:'Ca trù · Xẩm', nav2:'Đàn nhị', nav3:'Đàn tranh',
     nav4:'Modern Era', nav5:'Contact',
     about_eyebrow:'About us',
@@ -416,8 +606,8 @@ const I18N = {
     contact_info_title:'📬 General contact',
     contact_email_l:'Email', contact_phone_l:'Phone', contact_addr_l:'Address',
     foot_logo:'♪ Motion Picture',
-    foot_text:'A multimedia journalism project on keeping Vietnamese folk art alive.',
-    foot_cr:'© 2025 · Team of 6 · Soil · Roman · Wood · TerraCotta · Antique Ivory'
+    foot_text:'A multimedia journalism project on keeping Vietnamese folk art alive — where tradition meets modernity, where youth continue the path of their forebears.',
+    foot_cr:'© 2025 · Team of 6'
   }
 };
 
@@ -436,22 +626,22 @@ function setLang(lang){
   });
   document.getElementById('btnVI').classList.toggle('active', lang==='vi');
   document.getElementById('btnEN').classList.toggle('active', lang==='en');
-  renderTeam(); // render lại tên nếu cần
+  renderTeam();
 }
 window.setLang = setLang;
 
 /* ============================================================
-   2. DANH SÁCH 6 THÀNH VIÊN — SỬA TẠI ĐÂY
+   2. DANH SÁCH 6 THÀNH VIÊN
    [ẢNH THÀNH VIÊN] — Bỏ ảnh ngang vào thư mục images/
    Đặt tên member1.jpg → member6.jpg
    ============================================================ */
 const MEMBERS = [
-  { name:'Nguyễn Thu Hà', role:'Phóng viên · Biên tập',     email:'a@nhom.vn', phone:'0900 000 001', img:'./member1.jpg' },
-  { name:'Nguyễn Cẩm Tú',   role:'Phóng viên · Phỏng vấn',     email:'b@nhom.vn', phone:'0900 000 002', img:'./member2.jpg' },
-  { name:'Vương Anh Thư',     role:'Quay phim · Hậu kỳ',        email:'c@nhom.vn', phone:'0900 000 003', img:'./member3.jpg' },
-  { name:'Cao Dương Thuỳ Linh',   role:'Thiết kế · Đồ họa',          email:'d@nhom.vn', phone:'0900 000 004', img:'./member4.jpg' },
-  { name:'Đỗ Phương Nguyên',  role:'Lập trình · Web',            email:'e@nhom.vn', phone:'0900 000 005', img:'./member5.jpg' },
-  { name:'Hà Phương Diễm',     role:'Biên dịch · Đa phương tiện', email:'f@nhom.vn', phone:'0900 000 006', img:'./member6.jpg' }
+  { name:'Nguyễn Thu Hà', role:'Phóng viên · Biên tập',     email:'a@nhom.vn', phone:'0900 000 001', img:'member1.jpg' },
+  { name:'Nguyễn Cẩm Tú',   role:'Phóng viên · Phỏng vấn',     email:'b@nhom.vn', phone:'0900 000 002', img:'member2.jpg' },
+  { name:'Vương Anh Thư',     role:'Quay phim · Hậu kỳ',        email:'c@nhom.vn', phone:'0900 000 003', img:'member3.jpg' },
+  { name:'Cao Dương Thuỳ Linh',   role:'Thiết kế · Đồ họa',          email:'d@nhom.vn', phone:'0900 000 004', img:'member4.jpg' },
+  { name:'Đỗ Phương Nguyên',  role:'Lập trình · Web',            email:'e@nhom.vn', phone:'0900 000 005', img:'member5.jpg' },
+  { name:'Hà Phương Diễm',     role:'Biên dịch · Đa phương tiện', email:'f@nhom.vn', phone:'0900 000 006', img:'member6.jpg' }
 ];
 
 /* ============================================================
@@ -492,36 +682,79 @@ function renderTeam(){
 }
 
 /* ============================================================
-   4. NHẠC NỀN
-   [GẮN FILE NHẠC] Bỏ file non.mp3 vào thư mục music/
+   4. NHẠC NỀN (đồng bộ file 2)
    ============================================================ */
-let audio = null, playing = false;
-function toggleMusic(){
-  if (!audio) {
-    audio = new Audio('./music/non.mp3');
-    audio.loop = true;
-  }
-  const btn = document.getElementById('musicBtn');
-  if (!playing) {
-    audio.play().then(()=>{
-      playing = true;
-      btn.classList.add('playing');
-    }).catch(()=>{
-      console.warn('Chưa có file nhạc tại ./music/non.mp3');
-    });
-  } else {
-    audio.pause();
-    playing = false;
-    btn.classList.remove('playing');
-  }
-}
-window.toggleMusic = toggleMusic;
+(function initMusic(){
+  const audio = document.getElementById('bgMusic');
+  const btn   = document.getElementById('musicBtn');
+  const label = document.getElementById('musicLabel');
+  if (!audio || !btn) return;
+
+  let playing = false;
+
+  btn.addEventListener('click', () => {
+    if (!playing) {
+      audio.play().then(() => {
+        playing = true;
+        btn.classList.add('playing');
+        if (label) label.textContent = '♪ Đang phát — nhấn để tắt';
+      }).catch(() => {
+        console.warn('non.mp3');
+      });
+    } else {
+      audio.pause();
+      playing = false;
+      btn.classList.remove('playing');
+      if (label) label.textContent = '♪ Nhấn để bật nhạc nền';
+    }
+  });
+
+  btn.addEventListener('mouseenter', () => {
+    if (label && !playing) label.textContent = '♪ Nhấn để bật nhạc nền';
+  });
+})();
 
 /* ============================================================
-   5. KHỞI TẠO
+   5. SINH NỐT NHẠC BAY NỀN (hero-notes)
+   ============================================================ */
+(function spawnHeroNotes(){
+  const box = document.getElementById('heroNotes');
+  if (!box) return;
+  const glyphs = ['♪','♫','♩','♬','♭','♮'];
+  for (let i = 0; i < 14; i++) {
+    const s = document.createElement('span');
+    s.className = 'note';
+    s.textContent = glyphs[i % glyphs.length];
+    s.style.left = Math.random() * 100 + '%';
+    s.style.fontSize = (14 + Math.random() * 22) + 'px';
+    s.style.animationDuration = (10 + Math.random() * 12) + 's';
+    s.style.animationDelay = (-Math.random() * 12) + 's';
+    box.appendChild(s);
+  }
+})();
+
+/* ============================================================
+   6. SINH NỐT CHẠY TRÊN KHUÔNG NHẠC (music-staff)
+   ============================================================ */
+(function spawnStaffNotes(){
+  const box = document.getElementById('staffNotes');
+  if (!box) return;
+  const glyphs = ['♪','♫','♩','♬','♭','♮','♯'];
+  for (let i = 0; i < 12; i++) {
+    const s = document.createElement('span');
+    s.className = 'sn' + (i % 2 ? ' bob' : '');
+    s.textContent = glyphs[i % glyphs.length];
+    s.style.top = (30 + Math.random() * 40) + '%';
+    s.style.animationDuration = (14 + Math.random() * 10) + 's';
+    s.style.animationDelay = (-Math.random() * 14) + 's';
+    box.appendChild(s);
+  }
+})();
+
+/* ============================================================
+   7. KHỞI TẠO
    ============================================================ */
 function init(){
-  // Áp dụng ngôn ngữ đã lưu
   document.documentElement.lang = LANG;
   document.querySelectorAll('[data-i18n]').forEach(el=>{
     el.textContent = t(el.getAttribute('data-i18n'));
