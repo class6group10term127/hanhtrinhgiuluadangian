@@ -116,7 +116,7 @@ const I18N = {
     cmt_seed1_name:'Minh Anh', cmt_seed1_text:'Đọc bài mà muốn đến ngay Bích Câu học thử. Cảm ơn nhóm!',
     cmt_seed2_name:'Hữu Đạt', cmt_seed2_text:'Game chế tác đàn nhị hay quá, làm xong mới hiểu nghề này khó nhường nào.',
     cmt_seed3_name:'Thu Trang', cmt_seed3_text:'Bài viết truyền cảm hứng lắm. Ủng hộ các nghệ sĩ trẻ như Phú An!',
-    foot_logo:'♪ Bức tranh chuyển động',
+    foot_logo:'♪ HEARITAGE',
     foot_text:'Dự án báo chí đa phương tiện về hành trình giữ lửa nghệ thuật dân gian Việt Nam — nơi truyền thống gặp hiện đại, nơi người trẻ bước tiếp con đường của cha ông.',
     foot_cr:'© 2025 · Nhóm 6 thành viên',
     music_label:'Nhạc nền: Non / Nước — Phú An',
