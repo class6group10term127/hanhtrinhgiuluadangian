@@ -792,3 +792,55 @@ if(document.readyState === 'loading'){
     }
   };
 })();
+/* ============================================================
+   LIGHTBOX — BẤM ẢNH PHÓNG TO (MỌI ẢNH TRÊN TRANG)
+   ============================================================ */
+(function initLightbox(){
+  // Tạo khung lightbox nếu chưa có
+  let lb = document.getElementById('lightbox');
+  if(!lb){
+    lb = document.createElement('div');
+    lb.id = 'lightbox';
+    lb.setAttribute('aria-hidden', 'true');
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-label', 'Xem ảnh phóng to');
+    lb.innerHTML = '<button class="lb-close" aria-label="Đóng">✕</button><img src="" alt="">';
+    document.body.appendChild(lb);
+  }
+
+  const lbImg   = lb.querySelector('img');
+  const lbClose = lb.querySelector('.lb-close');
+
+  // Bỏ qua ảnh nhỏ/icon/logo — chỉ bật cho ảnh nội dung
+  const SKIP_SELECTOR = '.brand-logo img, .fm-prop img, .door-svg img, .music-btn img';
+
+  document.addEventListener('click', (e) => {
+    const img = e.target.closest('img');
+    if(!img || !img.src) return;
+    if(img.closest(SKIP_SELECTOR)) return;
+    // Ảnh quá nhỏ (< 60px) thì bỏ qua
+    if(img.naturalWidth < 60 || img.naturalHeight < 60) return;
+
+    if(img.closest('a')) e.preventDefault();
+
+    lbImg.src = img.src;
+    lbImg.alt = img.alt || '';
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  });
+
+  function closeLb(){
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    setTimeout(()=>{ lbImg.src = ''; }, 300);
+  }
+
+  lbClose.addEventListener('click', (e) => { e.stopPropagation(); closeLb(); });
+  lb.addEventListener('click', (e) => { if(e.target === lb) closeLb(); });
+  lbImg.addEventListener('click', (e) => e.stopPropagation());
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape' && lb.classList.contains('open')) closeLb();
+  });
+})();
