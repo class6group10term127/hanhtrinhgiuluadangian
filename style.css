@@ -1162,6 +1162,8 @@ footer .cr{font-size:.74rem;color:var(--cream);opacity:.6}
   font-size: .86rem;
   font-weight: 600;
   transition: .25s;
+  cursor: pointer;          
+  user-select: none;
 }
 .door-frame:hover ~ .door-info .door-enter,
 .door-frame:hover + .door-info .door-enter{
