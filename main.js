@@ -844,3 +844,113 @@ if(document.readyState === 'loading'){
     if(e.key === 'Escape' && lb.classList.contains('open')) closeLb();
   });
 })();
+/* ============================================================
+   CLOSING GALLERY — 8 ẢNH XOAY VÒNG 3D
+   ============================================================ */
+(function(){
+  function boot(){
+    const gallery = document.getElementById('closingGallery');
+    if (!gallery) return;
+    if (gallery.dataset.inited) return;
+    gallery.dataset.inited = '1';
+
+    const cards = [...gallery.querySelectorAll('.cg-card-wrap')];
+    const dotsWrap = document.getElementById('cgDots');
+    if (cards.length < 2 || !dotsWrap) return;
+
+    let current = 0;
+    const dots = [];
+
+    cards.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.className = 'cg-dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', 'Ảnh ' + (i + 1));
+      dot.addEventListener('click', () => { goTo(i); resetTimer(); });
+      dotsWrap.appendChild(dot);
+      dots.push(dot);
+    });
+
+    function updatePositions(){
+      const n = cards.length;
+      cards.forEach((card, i) => {
+        card.classList.remove(
+          'pos-center','pos-left-1','pos-right-1',
+          'pos-left-2','pos-right-2',
+          'pos-left-3','pos-right-3','pos-far'
+        );
+        let d = (i - current + n) % n;
+        if (d > n / 2) d -= n;
+
+        if (d === 0)        card.classList.add('pos-center');
+        else if (d === -1)  card.classList.add('pos-left-1');
+        else if (d === 1)   card.classList.add('pos-right-1');
+        else if (d === -2)  card.classList.add('pos-left-2');
+        else if (d === 2)   card.classList.add('pos-right-2');
+        else if (d === -3)  card.classList.add('pos-left-3');
+        else if (d === 3)   card.classList.add('pos-right-3');
+        else                card.classList.add('pos-far');
+      });
+      dots.forEach((d, i) => d.classList.toggle('active', i === current));
+    }
+
+    function goTo(idx){
+      current = (idx + cards.length) % cards.length;
+      updatePositions();
+    }
+
+    let timer = setInterval(() => goTo(current + 1), 3800);
+
+    function resetTimer(){
+      clearInterval(timer);
+      timer = setInterval(() => goTo(current + 1), 3800);
+    }
+
+    gallery.addEventListener('mouseenter', () => clearInterval(timer));
+    gallery.addEventListener('mouseleave', resetTimer);
+
+    const btnPrev = document.getElementById('cgPrev');
+    const btnNext = document.getElementById('cgNext');
+    if (btnPrev) btnPrev.addEventListener('click', () => { goTo(current - 1); resetTimer(); });
+    if (btnNext) btnNext.addEventListener('click', () => { goTo(current + 1); resetTimer(); });
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        if (card.classList.contains('pos-center')) {
+          const img = card.querySelector('img');
+          const lb = document.getElementById('lightbox');
+          if (lb && img) {
+            lb.querySelector('img').src = img.src;
+            lb.querySelector('img').alt = img.alt || '';
+            lb.classList.add('open');
+            lb.setAttribute('aria-hidden','false');
+            document.body.style.overflow = 'hidden';
+          }
+        } else {
+          const idx = parseInt(card.dataset.index, 10);
+          if (!isNaN(idx)) { goTo(idx); resetTimer(); }
+        }
+      });
+    });
+
+    let touchStartX = 0;
+    gallery.addEventListener('touchstart', e => {
+      touchStartX = e.touches[0].clientX;
+    }, {passive:true});
+    gallery.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 50) {
+        if (dx < 0) goTo(current + 1);
+        else goTo(current - 1);
+        resetTimer();
+      }
+    }, {passive:true});
+
+    updatePositions();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
