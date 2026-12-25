@@ -4,8 +4,8 @@
 
 /* ============ 1. NHẠC NỀN ============ */
 const TRACKS = [
-  { name:'Non',  src:'music/non.mp3' },
-  { name:'Nước', src:'music/nuoc.mp3' }
+  { name:'Non',  src:'non.mp3' },
+  { name:'Nước', src:'nuoc.mp3' }
 ];
 let curTrack = -1;
 const audio = document.getElementById('bgMusic');
